@@ -209,8 +209,6 @@ interface AppStrings {
     val saveSettingsButton: String
     val toolsDataSection: String
     val shareScheduleDesc: String
-    val loadSampleTitle: String
-    val loadSampleDesc: String
     val clearCompletedTitle: String
     val clearCompletedDesc: String
     val openFocusTimerTitle: String
@@ -229,6 +227,10 @@ interface AppStrings {
     val focusPresetQuick: String
     val focusPresetPomodoro: String
     val focusPresetDeep: String
+    val focusPresetCustom: String
+    val focusStudyMinutesLabel: String
+    val focusBreakMinutesLabel: String
+    val focusMinutesUnit: String
     val focusPhaseStudy: String
     val focusPhaseBreak: String
     val focusStart: String
@@ -253,7 +255,6 @@ interface AppStrings {
     val testSentMsg: String
     val grantNotifErr: String
     val prefsSavedMsg: String
-    val sampleAddedMsg: String
     val clearedCompletedMsg: (Int) -> String
     val syncedToCloudMsg: (Int) -> String
     val reminderEnabledMsg: String
@@ -486,12 +487,10 @@ object EnglishStrings : AppStrings {
     override val saveSettingsButton = "Save Settings"
     override val toolsDataSection = "Study Tools & Schedule Data"
     override val shareScheduleDesc = "Export a clean text summary of your classes, tasks, and exams."
-    override val loadSampleTitle = "Add Sample Schedule"
-    override val loadSampleDesc = "Insert example classes, assignments, and exams to explore the app."
     override val clearCompletedTitle = "Clear Completed Tasks"
     override val clearCompletedDesc = "Remove all finished assignments from your task list."
     override val openFocusTimerTitle = "Study Focus Timer"
-    override val openFocusTimerDesc = "Launch a Pomodoro study session with breaks."
+    override val openFocusTimerDesc = "Launch a customizable Pomodoro study session with breaks."
     override val modeLocalBadge = "LOCAL"
     override val modeCloudBadge = "SYNCED"
     override val alertsSubtitle = "Overdue deadlines, today's classes, and approaching exams."
@@ -500,10 +499,14 @@ object EnglishStrings : AppStrings {
     override val overdueAssignmentsHeader = "Overdue Assignments"
     override val upcomingClassesHeader = "Today's Remaining Classes"
     override val approachingExamsHeader = "Exams Within 7 Days"
-    override val focusSubtitle = "Stay deeply focused on your coursework with timed breaks."
+    override val focusSubtitle = "Pick a preset or set your own study and break durations."
     override val focusPresetQuick = "15 / 3"
     override val focusPresetPomodoro = "25 / 5"
     override val focusPresetDeep = "50 / 10"
+    override val focusPresetCustom = "Custom"
+    override val focusStudyMinutesLabel = "Study"
+    override val focusBreakMinutesLabel = "Break"
+    override val focusMinutesUnit = "min"
     override val focusPhaseStudy = "STUDY FOCUS"
     override val focusPhaseBreak = "SHORT BREAK"
     override val focusStart = "Start"
@@ -526,7 +529,6 @@ object EnglishStrings : AppStrings {
     override val testSentMsg = "Test notification sent"
     override val grantNotifErr = "Please grant notification permission in system settings."
     override val prefsSavedMsg = "Preferences saved"
-    override val sampleAddedMsg = "Sample student schedule added"
     override val clearedCompletedMsg: (Int) -> String = { "Removed $it completed task(s)" }
     override val syncedToCloudMsg: (Int) -> String = { "Synced $it item(s) to Google Cloud" }
     override val reminderEnabledMsg = "Reminder enabled"
@@ -780,12 +782,10 @@ object SwahiliStrings : AppStrings {
     override val saveSettingsButton = "Hifadhi Mipangilio"
     override val toolsDataSection = "Zana za Masomo na Data"
     override val shareScheduleDesc = "Tuma muhtasari wa ratiba, kazi, na mitihani yako."
-    override val loadSampleTitle = "Ongeza Ratiba ya Mfano"
-    override val loadSampleDesc = "Weka vipindi, kazi, na mitihani ya mfano kujaribu programu."
     override val clearCompletedTitle = "Futa Kazi Zilizokamilika"
     override val clearCompletedDesc = "Ondoa kazi zote zilizokwisha kwenye orodha yako."
     override val openFocusTimerTitle = "Kipima Muda cha Kusoma"
-    override val openFocusTimerDesc = "Anza kipindi cha umakini (Pomodoro) chenye mapumziko."
+    override val openFocusTimerDesc = "Anza kipindi cha umakini (Pomodoro) unachoweza kupanga muda wake."
     override val modeLocalBadge = "KIFAA"
     override val modeCloudBadge = "WINGU"
     override val alertsSubtitle = "Kazi zilizochelewa, vipindi vya leo, na mitihani iliyo karibu."
@@ -794,10 +794,14 @@ object SwahiliStrings : AppStrings {
     override val overdueAssignmentsHeader = "Kazi Zilizochelewa"
     override val upcomingClassesHeader = "Vipindi Vilivyobaki Leo"
     override val approachingExamsHeader = "Mitihani Ndani ya Siku 7"
-    override val focusSubtitle = "Jisomee kwa umakini ukiwa na vipindi vifupi vya mapumziko."
+    override val focusSubtitle = "Chagua muda au panga dakika zako za kusoma na mapumziko."
     override val focusPresetQuick = "15 / 3"
     override val focusPresetPomodoro = "25 / 5"
     override val focusPresetDeep = "50 / 10"
+    override val focusPresetCustom = "Binafsi"
+    override val focusStudyMinutesLabel = "Kusoma"
+    override val focusBreakMinutesLabel = "Mapumziko"
+    override val focusMinutesUnit = "dak"
     override val focusPhaseStudy = "MUDA WA KUSOMA"
     override val focusPhaseBreak = "MAPUMZIKO MAFUPI"
     override val focusStart = "Anza"
@@ -820,7 +824,6 @@ object SwahiliStrings : AppStrings {
     override val testSentMsg = "Arifa ya majaribio imetumwa"
     override val grantNotifErr = "Tafadhali ruhusu arifa kwenye mipangilio ya simu."
     override val prefsSavedMsg = "Mipangilio imehifadhiwa"
-    override val sampleAddedMsg = "Ratiba ya mfano imeongezwa"
     override val clearedCompletedMsg: (Int) -> String = { "Kazi $it zilizokamilika zimeondolewa" }
     override val syncedToCloudMsg: (Int) -> String = { "Vipengee $it vimesawazishwa na Google" }
     override val reminderEnabledMsg = "Kikumbusho kimewashwa"

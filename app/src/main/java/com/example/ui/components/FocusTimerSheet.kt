@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,19 +12,28 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -65,13 +75,15 @@ fun FocusTimerSheet(
         )
     }
 
-    var selectedPreset by remember { mutableStateOf(presets[1]) }
+    var studyMinutes by remember { mutableIntStateOf(25) }
+    var breakMinutes by remember { mutableIntStateOf(5) }
+    var showCustomControls by remember { mutableStateOf(false) }
     var isBreakPhase by remember { mutableStateOf(false) }
     var isRunning by remember { mutableStateOf(false) }
-    var remainingSeconds by remember { mutableIntStateOf(selectedPreset.studyMin * 60) }
+    var remainingSeconds by remember { mutableIntStateOf(studyMinutes * 60) }
     var studyLabel by remember { mutableStateOf("") }
 
-    val totalSeconds = (if (isBreakPhase) selectedPreset.breakMin else selectedPreset.studyMin) * 60
+    val totalSeconds = (if (isBreakPhase) breakMinutes else studyMinutes) * 60
     val progress = if (totalSeconds > 0) remainingSeconds.toFloat() / totalSeconds else 0f
 
     LaunchedEffect(isRunning, remainingSeconds) {
@@ -82,8 +94,18 @@ fun FocusTimerSheet(
             isRunning = false
             onSessionComplete(strings.focusCompleteMsg)
             isBreakPhase = !isBreakPhase
-            remainingSeconds = (if (isBreakPhase) selectedPreset.breakMin else selectedPreset.studyMin) * 60
+            remainingSeconds = (if (isBreakPhase) breakMinutes else studyMinutes) * 60
         }
+    }
+
+    fun applyDuration(nextStudy: Int, nextBreak: Int) {
+        val clampedStudy = nextStudy.coerceIn(1, 180)
+        val clampedBreak = nextBreak.coerceIn(1, 60)
+        studyMinutes = clampedStudy
+        breakMinutes = clampedBreak
+        isRunning = false
+        isBreakPhase = false
+        remainingSeconds = clampedStudy * 60
     }
 
     val minutes = remainingSeconds / 60
@@ -92,6 +114,7 @@ fun FocusTimerSheet(
 
     val ringColor = if (isBreakPhase) academic.successAccent else MaterialTheme.colorScheme.primary
     val trackColor = MaterialTheme.colorScheme.surfaceVariant
+    val activePreset = presets.firstOrNull { it.studyMin == studyMinutes && it.breakMin == breakMinutes }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -101,10 +124,11 @@ fun FocusTimerSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp)
                 .padding(bottom = 32.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
                 text = strings.focusTimerTitle,
@@ -117,32 +141,74 @@ fun FocusTimerSheet(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                presets.forEach { preset ->
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(presets) { preset ->
                     val label = when (preset.studyMin) {
                         15 -> strings.focusPresetQuick
                         25 -> strings.focusPresetPomodoro
                         else -> strings.focusPresetDeep
                     }
                     FilterChip(
-                        selected = selectedPreset == preset,
+                        selected = !showCustomControls && activePreset == preset,
                         onClick = {
-                            selectedPreset = preset
-                            isRunning = false
-                            isBreakPhase = false
-                            remainingSeconds = preset.studyMin * 60
+                            showCustomControls = false
+                            applyDuration(preset.studyMin, preset.breakMin)
                         },
                         label = { Text(label) },
+                        modifier = Modifier.testTag("focus_preset_${preset.studyMin}"),
                     )
+                }
+                item {
+                    FilterChip(
+                        selected = showCustomControls || activePreset == null,
+                        onClick = { showCustomControls = !showCustomControls },
+                        label = { Text(strings.focusPresetCustom) },
+                        modifier = Modifier.testTag("focus_preset_custom"),
+                    )
+                }
+            }
+
+            if (showCustomControls || activePreset == null) {
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.shapes.medium,
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        DurationAdjusterRow(
+                            label = strings.focusStudyMinutesLabel,
+                            minutes = studyMinutes,
+                            unitLabel = strings.focusMinutesUnit,
+                            minValue = 1,
+                            maxValue = 180,
+                            step = 5,
+                            testTagPrefix = "focus_study",
+                            onValueChange = { applyDuration(it, breakMinutes) },
+                        )
+                        DurationAdjusterRow(
+                            label = strings.focusBreakMinutesLabel,
+                            minutes = breakMinutes,
+                            unitLabel = strings.focusMinutesUnit,
+                            minValue = 1,
+                            maxValue = 60,
+                            step = 1,
+                            testTagPrefix = "focus_break",
+                            onValueChange = { applyDuration(studyMinutes, it) },
+                        )
+                    }
                 }
             }
 
             // Circular countdown dial
             Box(
-                modifier = Modifier.size(200.dp),
+                modifier = Modifier.size(196.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Canvas(modifier = Modifier.size(188.dp)) {
+                Canvas(modifier = Modifier.size(184.dp)) {
                     val stroke = Stroke(width = 14.dp.toPx(), cap = StrokeCap.Round)
                     drawArc(
                         color = trackColor,
@@ -191,7 +257,7 @@ fun FocusTimerSheet(
                     onClick = {
                         isRunning = false
                         isBreakPhase = false
-                        remainingSeconds = selectedPreset.studyMin * 60
+                        remainingSeconds = studyMinutes * 60
                     },
                     modifier = Modifier
                         .weight(1f)
@@ -219,5 +285,60 @@ fun FocusTimerSheet(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun DurationAdjusterRow(
+    label: String,
+    minutes: Int,
+    unitLabel: String,
+    minValue: Int,
+    maxValue: Int,
+    step: Int,
+    testTagPrefix: String,
+    onValueChange: (Int) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(
+                    onClick = { onValueChange((minutes - step).coerceIn(minValue, maxValue)) },
+                    enabled = minutes > minValue,
+                    modifier = Modifier.testTag("${testTagPrefix}_minus"),
+                ) {
+                    Icon(Icons.Filled.Remove, contentDescription = "$label -")
+                }
+                Text(
+                    text = "$minutes $unitLabel",
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                IconButton(
+                    onClick = { onValueChange((minutes + step).coerceIn(minValue, maxValue)) },
+                    enabled = minutes < maxValue,
+                    modifier = Modifier.testTag("${testTagPrefix}_plus"),
+                ) {
+                    Icon(Icons.Filled.Add, contentDescription = "$label +")
+                }
+            }
+        }
+        Slider(
+            value = minutes.toFloat(),
+            onValueChange = { onValueChange(it.toInt().coerceIn(minValue, maxValue)) },
+            valueRange = minValue.toFloat()..maxValue.toFloat(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("${testTagPrefix}_slider"),
+        )
     }
 }

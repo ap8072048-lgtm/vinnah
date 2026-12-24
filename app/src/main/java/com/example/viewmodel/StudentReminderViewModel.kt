@@ -6,7 +6,6 @@ import androidx.lifecycle.viewModelScope
 import com.example.data.Assignment
 import com.example.data.AssignmentPriority
 import com.example.data.AssignmentStatus
-import com.example.data.ClassColor
 import com.example.data.ClassSession
 import com.example.data.Exam
 import com.example.data.ExamType
@@ -531,113 +530,6 @@ class StudentReminderViewModel(
                 onSuccess = { _events.tryEmit(currentStrings().removedItemMsg(exam.subject)) },
                 onFailure = { err -> _events.tryEmit(err.localizedMessage ?: currentStrings().deleteErrorMsg) },
             )
-        }
-    }
-
-    fun addSampleSchedule() {
-        val today = DateTimeUtils.currentIsoDayOfWeek()
-        val tomorrow = if (today == 7) 1 else today + 1
-        val classes = listOf(
-            ClassSession(
-                courseCode = "CSC 301",
-                courseTitle = "Data Structures & Algorithms",
-                instructor = "Dr. A. Juma",
-                location = "Block B · Room 204",
-                dayOfWeek = today.toLong(),
-                startMinutes = 540L,
-                endMinutes = 660L,
-                reminderMinutesBefore = 15L,
-                reminderEnabled = true,
-                colorKey = ClassColor.TEAL.name,
-                notes = "Bring laptop for tree traversal lab",
-            ),
-            ClassSession(
-                courseCode = "MTH 204",
-                courseTitle = "Probability & Statistics",
-                instructor = "Prof. K. Mwangi",
-                location = "Lecture Theatre 2",
-                dayOfWeek = today.toLong(),
-                startMinutes = 840L,
-                endMinutes = 930L,
-                reminderMinutesBefore = 15L,
-                reminderEnabled = true,
-                colorKey = ClassColor.COBALT.name,
-            ),
-            ClassSession(
-                courseCode = "CSC 305",
-                courseTitle = "Database Management Systems",
-                instructor = "Dr. F. Hassan",
-                location = "IT Lab 3",
-                dayOfWeek = tomorrow.toLong(),
-                startMinutes = 600L,
-                endMinutes = 720L,
-                reminderMinutesBefore = 30L,
-                reminderEnabled = true,
-                colorKey = ClassColor.SAGE.name,
-            ),
-        )
-        val assignments = listOf(
-            Assignment(
-                title = "ER Diagram & Normalization Report",
-                courseCode = "CSC 305",
-                description = "Submit 3NF schema diagram and SQL scripts as PDF.",
-                dueDateMillis = DateTimeUtils.defaultDateMillis(daysFromNow = 1, hourOfDay = 23, minute = 59),
-                priority = AssignmentPriority.HIGH.name,
-                status = AssignmentStatus.IN_PROGRESS.name,
-                reminderMinutesBefore = 1440L,
-                reminderEnabled = true,
-            ),
-            Assignment(
-                title = "Binomial Distribution Problem Set",
-                courseCode = "MTH 204",
-                description = "Complete exercises 4.1 to 4.12.",
-                dueDateMillis = DateTimeUtils.defaultDateMillis(daysFromNow = 4, hourOfDay = 17, minute = 0),
-                priority = AssignmentPriority.MEDIUM.name,
-                status = AssignmentStatus.PENDING.name,
-                reminderMinutesBefore = 1440L,
-                reminderEnabled = true,
-            ),
-        )
-        val exams = listOf(
-            Exam(
-                subject = "Operating Systems Midterm",
-                courseCode = "CSC 312",
-                examDateMillis = DateTimeUtils.defaultDateMillis(daysFromNow = 5, hourOfDay = 9, minute = 0),
-                durationMinutes = 120L,
-                venue = "Main Examination Hall",
-                seatInfo = "Row C · Seat 14",
-                examType = ExamType.MIDTERM.name,
-                notes = "CPU scheduling, deadlocks, and virtual memory.",
-                reminderMinutesBefore = 1440L,
-                reminderEnabled = true,
-            ),
-            Exam(
-                subject = "Database Systems Final",
-                courseCode = "CSC 305",
-                examDateMillis = DateTimeUtils.defaultDateMillis(daysFromNow = 18, hourOfDay = 14, minute = 0),
-                durationMinutes = 180L,
-                venue = "Science Auditorium",
-                seatInfo = "Row A · Seat 08",
-                examType = ExamType.FINAL.name,
-                notes = "Open SQL syntax sheet allowed.",
-                reminderMinutesBefore = 2880L,
-                reminderEnabled = true,
-            ),
-        )
-
-        val user = _currentUser.value
-        if (user == null) {
-            classes.forEach { localStore.saveClass(it) }
-            assignments.forEach { localStore.saveAssignment(it) }
-            exams.forEach { localStore.saveExam(it) }
-            _events.tryEmit(currentStrings().sampleAddedMsg)
-        } else {
-            viewModelScope.launch {
-                classes.forEach { repository.saveClassSession(user.uid, it) }
-                assignments.forEach { repository.saveAssignment(user.uid, it) }
-                exams.forEach { repository.saveExam(user.uid, it) }
-                _events.tryEmit(currentStrings().sampleAddedMsg)
-            }
         }
     }
 

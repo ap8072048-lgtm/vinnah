@@ -508,7 +508,6 @@ fun AppShell(
                                     val summary = viewModel.buildScheduleShareText(strings)
                                     CalendarHelper.shareText(context, strings.appName, summary)
                                 },
-                                onAddSampleSchedule = viewModel::addSampleSchedule,
                                 onClearCompletedTasks = {
                                     if (completedTasksCount > 0) {
                                         pendingDelete = PendingDelete.ClearCompleted(completedTasksCount)

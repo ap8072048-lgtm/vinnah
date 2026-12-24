@@ -94,7 +94,6 @@ fun SettingsScreen(
     onSendTestNotification: () -> Unit,
     onSyncLocalData: () -> Unit,
     onShareSchedule: () -> Unit,
-    onAddSampleSchedule: () -> Unit,
     onClearCompletedTasks: () -> Unit,
     onOpenFocusTimer: () -> Unit,
     modifier: Modifier = Modifier,
@@ -546,16 +545,6 @@ fun SettingsScreen(
                     container = MaterialTheme.colorScheme.primaryContainer,
                     testTag = "settings_share_schedule_row",
                     onClick = onShareSchedule,
-                )
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                ToolActionRow(
-                    icon = Icons.Filled.AutoAwesome,
-                    title = strings.loadSampleTitle,
-                    subtitle = strings.loadSampleDesc,
-                    accent = academic.assignmentsAccent,
-                    container = academic.assignmentsContainer,
-                    testTag = "settings_add_sample_row",
-                    onClick = onAddSampleSchedule,
                 )
                 if (completedTasksCount > 0) {
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
