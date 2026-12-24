@@ -1,0 +1,300 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated student profile and reminder preferences",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the student owner"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Student display name"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Optional student email isolated to the owner"
+        },
+        "institution": {
+          "type": "string",
+          "description": "School, college, or university name"
+        },
+        "defaultReminderMinutes": {
+          "type": "integer",
+          "description": "Default reminder lead time in minutes"
+        },
+        "notificationsEnabled": {
+          "type": "boolean",
+          "description": "Whether local reminder notifications are enabled"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "institution",
+        "defaultReminderMinutes",
+        "notificationsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClassSession": {
+      "title": "ClassSession",
+      "description": "Weekly recurring class timetable entry",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the student owner"
+        },
+        "courseCode": {
+          "type": "string",
+          "description": "Short course code such as CSC 301"
+        },
+        "courseTitle": {
+          "type": "string",
+          "description": "Course title"
+        },
+        "instructor": {
+          "type": "string",
+          "description": "Lecturer or instructor name"
+        },
+        "location": {
+          "type": "string",
+          "description": "Room, hall, or lab location"
+        },
+        "dayOfWeek": {
+          "type": "integer",
+          "description": "ISO day of week (1=Monday through 7=Sunday)"
+        },
+        "startMinutes": {
+          "type": "integer",
+          "description": "Start time in minutes since midnight (0..1439)"
+        },
+        "endMinutes": {
+          "type": "integer",
+          "description": "End time in minutes since midnight (1..1440)"
+        },
+        "reminderMinutesBefore": {
+          "type": "integer",
+          "description": "Minutes before class start to send reminder"
+        },
+        "reminderEnabled": {
+          "type": "boolean",
+          "description": "Whether notification reminder is active for this class"
+        },
+        "colorKey": {
+          "type": "string",
+          "enum": ["TEAL", "COBALT", "AMBER", "BERRY", "SAGE", "PLUM"],
+          "description": "Accent color token for the timetable card"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional notes for the class session"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "courseCode",
+        "courseTitle",
+        "instructor",
+        "location",
+        "dayOfWeek",
+        "startMinutes",
+        "endMinutes",
+        "reminderMinutesBefore",
+        "reminderEnabled",
+        "colorKey",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Assignment": {
+      "title": "Assignment",
+      "description": "Student assignment deadline and completion tracking record",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the student owner"
+        },
+        "title": {
+          "type": "string",
+          "description": "Assignment title"
+        },
+        "courseCode": {
+          "type": "string",
+          "description": "Associated course code"
+        },
+        "description": {
+          "type": "string",
+          "description": "Assignment instructions or checklist notes"
+        },
+        "dueDateMillis": {
+          "type": "integer",
+          "description": "Due date and time in epoch milliseconds"
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["HIGH", "MEDIUM", "LOW"],
+          "description": "Urgency priority level"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "IN_PROGRESS", "COMPLETED"],
+          "description": "Current completion status"
+        },
+        "reminderMinutesBefore": {
+          "type": "integer",
+          "description": "Minutes before deadline to send reminder"
+        },
+        "reminderEnabled": {
+          "type": "boolean",
+          "description": "Whether notification reminder is active for this assignment"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "courseCode",
+        "description",
+        "dueDateMillis",
+        "priority",
+        "status",
+        "reminderMinutesBefore",
+        "reminderEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Examination schedule entry with venue, seat, and countdown metadata",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the student owner"
+        },
+        "subject": {
+          "type": "string",
+          "description": "Exam subject or paper title"
+        },
+        "courseCode": {
+          "type": "string",
+          "description": "Course code"
+        },
+        "examDateMillis": {
+          "type": "integer",
+          "description": "Exam start date and time in epoch milliseconds"
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Exam duration in minutes"
+        },
+        "venue": {
+          "type": "string",
+          "description": "Exam hall, building, or room"
+        },
+        "seatInfo": {
+          "type": "string",
+          "description": "Optional seat or row number"
+        },
+        "examType": {
+          "type": "string",
+          "enum": ["MIDTERM", "FINAL", "QUIZ", "LAB", "ORAL"],
+          "description": "Examination category"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Study topics, materials allowed, or reminders"
+        },
+        "reminderMinutesBefore": {
+          "type": "integer",
+          "description": "Minutes before exam start to send reminder"
+        },
+        "reminderEnabled": {
+          "type": "boolean",
+          "description": "Whether notification reminder is active for this exam"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "subject",
+        "courseCode",
+        "examDateMillis",
+        "durationMinutes",
+        "venue",
+        "seatInfo",
+        "examType",
+        "notes",
+        "reminderMinutesBefore",
+        "reminderEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student profile and private notification preferences owned strictly by userId"
+    },
+    "/users/{userId}/classes/{classId}": {
+      "schema": { "$ref": "#/entities/ClassSession" },
+      "description": "Weekly class timetable entries owned by userId"
+    },
+    "/users/{userId}/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/Assignment" },
+      "description": "Assignment deadlines and status records owned by userId"
+    },
+    "/users/{userId}/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Exam" },
+      "description": "Examination schedule entries owned by userId"
+    }
+  }
+}

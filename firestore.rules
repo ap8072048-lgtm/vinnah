@@ -1,0 +1,241 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 160)) &&
+             data.institution is string && data.institution.size() <= 100 &&
+             data.defaultReminderMinutes is int && data.defaultReminderMinutes >= 0 && data.defaultReminderMinutes <= 10080 &&
+             data.notificationsEnabled is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidClassSession(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.courseCode is string && data.courseCode.size() >= 1 && data.courseCode.size() <= 24 &&
+             data.courseTitle is string && data.courseTitle.size() >= 1 && data.courseTitle.size() <= 80 &&
+             data.instructor is string && data.instructor.size() <= 60 &&
+             data.location is string && data.location.size() <= 60 &&
+             data.dayOfWeek is int && data.dayOfWeek >= 1 && data.dayOfWeek <= 7 &&
+             data.startMinutes is int && data.startMinutes >= 0 && data.startMinutes <= 1439 &&
+             data.endMinutes is int && data.endMinutes >= 1 && data.endMinutes <= 1440 &&
+             data.endMinutes > data.startMinutes &&
+             data.reminderMinutesBefore is int && data.reminderMinutesBefore >= 0 && data.reminderMinutesBefore <= 120 &&
+             data.reminderEnabled is bool &&
+             data.colorKey in ['TEAL', 'COBALT', 'AMBER', 'BERRY', 'SAGE', 'PLUM'] &&
+             data.notes is string && data.notes.size() <= 300 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidAssignment(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 100 &&
+             data.courseCode is string && data.courseCode.size() <= 24 &&
+             data.description is string && data.description.size() <= 400 &&
+             data.dueDateMillis is int && data.dueDateMillis > 0 &&
+             data.priority in ['HIGH', 'MEDIUM', 'LOW'] &&
+             data.status in ['PENDING', 'IN_PROGRESS', 'COMPLETED'] &&
+             data.reminderMinutesBefore is int && data.reminderMinutesBefore >= 0 && data.reminderMinutesBefore <= 10080 &&
+             data.reminderEnabled is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidExam(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 100 &&
+             data.courseCode is string && data.courseCode.size() <= 24 &&
+             data.examDateMillis is int && data.examDateMillis > 0 &&
+             data.durationMinutes is int && data.durationMinutes >= 15 && data.durationMinutes <= 600 &&
+             data.venue is string && data.venue.size() <= 80 &&
+             data.seatInfo is string && data.seatInfo.size() <= 40 &&
+             data.examType in ['MIDTERM', 'FINAL', 'QUIZ', 'LAB', 'ORAL'] &&
+             data.notes is string && data.notes.size() <= 400 &&
+             data.reminderMinutesBefore is int && data.reminderMinutesBefore >= 0 && data.reminderMinutesBefore <= 20160 &&
+             data.reminderEnabled is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // Student profile (owner-only isolation protects email PII)
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'institution',
+                         'defaultReminderMinutes', 'notificationsEnabled',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'email', 'institution',
+                         'defaultReminderMinutes', 'notificationsEnabled',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'displayName', 'email', 'institution',
+                         'defaultReminderMinutes', 'notificationsEnabled',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // Daily/Weekly class timetable entries
+      match /classes/{classId} {
+        allow get: if isOwner(userId) && isValidId(classId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(classId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'courseCode', 'courseTitle', 'instructor',
+                           'location', 'dayOfWeek', 'startMinutes', 'endMinutes',
+                           'reminderMinutesBefore', 'reminderEnabled', 'colorKey',
+                           'notes', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'courseCode', 'courseTitle', 'instructor',
+                           'location', 'dayOfWeek', 'startMinutes', 'endMinutes',
+                           'reminderMinutesBefore', 'reminderEnabled', 'colorKey',
+                           'notes', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidClassSession(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(classId) &&
+                         isValidClassSession(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'courseCode', 'courseTitle', 'instructor', 'location',
+                           'dayOfWeek', 'startMinutes', 'endMinutes',
+                           'reminderMinutesBefore', 'reminderEnabled', 'colorKey',
+                           'notes', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(classId);
+      }
+
+      // Assignment deadlines
+      match /assignments/{assignmentId} {
+        allow get: if isOwner(userId) && isValidId(assignmentId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(assignmentId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'courseCode', 'description',
+                           'dueDateMillis', 'priority', 'status',
+                           'reminderMinutesBefore', 'reminderEnabled',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'title', 'courseCode', 'description',
+                           'dueDateMillis', 'priority', 'status',
+                           'reminderMinutesBefore', 'reminderEnabled',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidAssignment(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(assignmentId) &&
+                         isValidAssignment(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         (
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'title', 'courseCode', 'description', 'dueDateMillis',
+                             'priority', 'status', 'reminderMinutesBefore',
+                             'reminderEnabled', 'updatedAt'
+                           ]) ||
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'status', 'updatedAt'
+                           ]) ||
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'reminderEnabled', 'updatedAt'
+                           ])
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(assignmentId);
+      }
+
+      // Examination schedules
+      match /exams/{examId} {
+        allow get: if isOwner(userId) && isValidId(examId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(examId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'subject', 'courseCode', 'examDateMillis',
+                           'durationMinutes', 'venue', 'seatInfo', 'examType',
+                           'notes', 'reminderMinutesBefore', 'reminderEnabled',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'subject', 'courseCode', 'examDateMillis',
+                           'durationMinutes', 'venue', 'seatInfo', 'examType',
+                           'notes', 'reminderMinutesBefore', 'reminderEnabled',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidExam(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(examId) &&
+                         isValidExam(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         (
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'subject', 'courseCode', 'examDateMillis',
+                             'durationMinutes', 'venue', 'seatInfo', 'examType',
+                             'notes', 'reminderMinutesBefore', 'reminderEnabled',
+                             'updatedAt'
+                           ]) ||
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'reminderEnabled', 'updatedAt'
+                           ])
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(examId);
+      }
+    }
+  }
+}

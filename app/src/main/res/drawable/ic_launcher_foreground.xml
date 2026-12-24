@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Crisp scholarly calendar card -->
+    <path
+        android:fillColor="#F7F8F5"
+        android:pathData="M34,34 L74,34 C76.76,34 79,36.24 79,39 L79,71 C79,73.76 76.76,76 74,76 L34,76 C31.24,76 29,73.76 29,71 L29,39 C29,36.24 31.24,34 34,34 Z" />
+    <!-- Top binding pins -->
+    <path
+        android:fillColor="#F7F8F5"
+        android:pathData="M41,28 C42.66,28 44,29.34 44,31 L44,37 C44,38.66 42.66,40 41,40 C39.34,40 38,38.66 38,37 L38,31 C38,29.34 39.34,28 41,28 Z" />
+    <path
+        android:fillColor="#F7F8F5"
+        android:pathData="M67,28 C68.66,28 70,29.34 70,31 L70,37 C70,38.66 68.66,40 67,40 C65.34,40 64,38.66 64,37 L64,31 C64,29.34 65.34,28 67,28 Z" />
+    <!-- Teal divider band -->
+    <path
+        android:fillColor="#157575"
+        android:pathData="M29,45 L79,45 L79,48.5 L29,48.5 Z" />
+    <!-- Crisp timetable lines -->
+    <path
+        android:fillColor="#0F5C5C"
+        android:pathData="M36,54.5 L60,54.5 C61.1,54.5 62,55.4 62,56.5 C62,57.6 61.1,58.5 60,58.5 L36,58.5 C34.9,58.5 34,57.6 34,56.5 C34,55.4 34.9,54.5 36,54.5 Z" />
+    <path
+        android:fillColor="#5B8F8F"
+        android:pathData="M36,63.5 L53,63.5 C54.1,63.5 55,64.4 55,65.5 C55,66.6 54.1,67.5 53,67.5 L36,67.5 C34.9,67.5 34,66.6 34,65.5 C34,64.4 34.9,63.5 36,63.5 Z" />
+    <!-- Warm amber reminder badge circle -->
+    <path
+        android:fillColor="#D97426"
+        android:pathData="M71,59 A12,12 0 1,1 70.99,59 Z" />
+    <!-- Notification bell silhouette inside badge -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M71,63.8 C69.9,63.8 69.0,64.6 68.8,65.6 L68.1,70.2 L66.3,71.8 L66.3,72.8 L75.7,72.8 L75.7,71.8 L73.9,70.2 L73.2,65.6 C73.0,64.6 72.1,63.8 71,63.8 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M69.3,73.5 C69.3,74.4 70.06,75.2 71,75.2 C71.94,75.2 72.7,74.4 72.7,73.5 Z" />
+</vector>

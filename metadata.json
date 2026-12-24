@@ -1,0 +1,6 @@
+{
+  "name": "Student Reminder",
+  "description": "Organize daily class timetables, assignment deadlines, and examination schedules with timely reminders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
