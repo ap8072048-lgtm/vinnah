@@ -1,10 +1,7 @@
 package com.example.ui.components
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,11 +11,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.AlertDialog
@@ -35,7 +30,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
@@ -47,8 +41,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.data.ClassColor
@@ -84,7 +76,6 @@ fun ClassSessionSheet(
     }
     var startMinutes by remember(existing) { mutableIntStateOf(existing?.startMinutes?.toInt() ?: 540) }
     var endMinutes by remember(existing) { mutableIntStateOf(existing?.endMinutes?.toInt() ?: 600) }
-    var colorKey by remember(existing) { mutableStateOf(existing?.parsedColor ?: ClassColor.TEAL) }
     var reminderEnabled by remember(existing) { mutableStateOf(existing?.reminderEnabled ?: true) }
     var reminderMinutes by remember(existing, defaultReminderMinutes) {
         mutableLongStateOf((existing?.reminderMinutesBefore ?: defaultReminderMinutes).coerceIn(0L, 120L))
@@ -233,35 +224,6 @@ fun ClassSessionSheet(
                 )
             }
 
-            Text(strings.colorAccentLabel, style = MaterialTheme.typography.titleSmall)
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                ClassColor.entries.forEach { option ->
-                    val swatch = academic.accentFor(option)
-                    val selected = option == colorKey
-                    Box(
-                        modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .size(36.dp)
-                            .clip(CircleShape)
-                            .background(swatch)
-                            .clickable { colorKey = option },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        if (selected) {
-                            Icon(
-                                Icons.Filled.Check,
-                                contentDescription = option.label,
-                                tint = Color.White,
-                                modifier = Modifier.size(18.dp),
-                            )
-                        }
-                    }
-                }
-            }
-
             Surface(
                 shape = MaterialTheme.shapes.medium,
                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
@@ -341,7 +303,7 @@ fun ClassSessionSheet(
                                         endMinutes = endMinutes.toLong(),
                                         reminderMinutesBefore = reminderMinutes,
                                         reminderEnabled = reminderEnabled,
-                                        colorKey = colorKey.name,
+                                        colorKey = ClassColor.forCourseCode(courseCode).name,
                                         notes = notes.trim(),
                                         createdAt = existing?.createdAt,
                                     )

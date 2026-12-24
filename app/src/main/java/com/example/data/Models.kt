@@ -17,6 +17,13 @@ enum class ClassColor(val label: String) {
     companion object {
         fun fromRaw(raw: String): ClassColor =
             entries.firstOrNull { it.name == raw } ?: TEAL
+
+        fun forCourseCode(courseCode: String): ClassColor {
+            val normalized = courseCode.trim().uppercase()
+            if (normalized.isEmpty()) return TEAL
+            val index = (normalized.hashCode() and Int.MAX_VALUE) % entries.size
+            return entries[index]
+        }
     }
 }
 

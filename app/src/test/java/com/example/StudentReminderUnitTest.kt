@@ -2,6 +2,7 @@ package com.example
 
 import com.example.data.AssignmentPriority
 import com.example.data.AssignmentStatus
+import com.example.data.ClassColor
 import com.example.data.ExamType
 import com.example.notifications.ReminderScheduler
 import com.example.util.AppLanguage
@@ -94,5 +95,14 @@ class StudentReminderUnitTest {
             nowMillis = now,
         )
         assertTrue("Expected next class trigger to be in the future", trigger > now + 15_000L)
+    }
+
+    @Test
+    fun `course color assignment is deterministic and case insensitive`() {
+        assertEquals(ClassColor.TEAL, ClassColor.forCourseCode(""))
+        assertEquals(
+            ClassColor.forCourseCode("csc 301"),
+            ClassColor.forCourseCode("  CSC 301 "),
+        )
     }
 }

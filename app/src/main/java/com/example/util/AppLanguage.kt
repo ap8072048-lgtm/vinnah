@@ -152,7 +152,6 @@ interface AppStrings {
     val endTimeLabel: String
     val roomLabel: String
     val instructorLabel: String
-    val colorAccentLabel: String
     val classReminderLabel: String
     val notesOptionalLabel: String
     val saveClassBtn: String
@@ -431,7 +430,6 @@ object EnglishStrings : AppStrings {
     override val endTimeLabel = "End"
     override val roomLabel = "Room / Hall"
     override val instructorLabel = "Instructor"
-    override val colorAccentLabel = "Color accent"
     override val classReminderLabel = "Class reminder"
     override val notesOptionalLabel = "Notes (optional)"
     override val saveClassBtn = "Save Class"
@@ -726,7 +724,6 @@ object SwahiliStrings : AppStrings {
     override val endTimeLabel = "Kumaliza"
     override val roomLabel = "Chumba / Ukumbi"
     override val instructorLabel = "Mwalimu"
-    override val colorAccentLabel = "Rangi ya utambulisho"
     override val classReminderLabel = "Kikumbusho cha kipindi"
     override val notesOptionalLabel = "Maelezo (si lazima)"
     override val saveClassBtn = "Hifadhi Kipindi"
