@@ -143,7 +143,7 @@ fun TodayScreen(
                 )
                 if (!profile?.institution.isNullOrBlank()) {
                     Text(
-                        text = profile?.institution.orEmpty(),
+                        text = profile.institution,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

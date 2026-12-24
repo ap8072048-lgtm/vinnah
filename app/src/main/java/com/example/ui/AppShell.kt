@@ -160,6 +160,21 @@ fun AppShell(
         hasNotificationPermission = granted
     }
 
+    // Ask once gently for notification permission on Android 13+ when entering the planner
+    var requestedPermOnce by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (!requestedPermOnce && !hasNotificationPermission && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            requestedPermOnce = true
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
+    fun requestNotificationIfNeeded(reminderEnabled: Boolean) {
+        if (reminderEnabled && !hasNotificationPermission && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
     LaunchedEffect(viewModel) {
         viewModel.events.collect { message ->
             snackbarHostState.showSnackbar(message)
@@ -429,7 +444,7 @@ fun AppShell(
                                 },
                                 onToggleReminder = { viewModel.toggleClassReminder(it) },
                                 onExportToCalendar = { session ->
-                                    if (!CalendarHelper.exportClassToCalendar(context, session)) {
+                                    if (!CalendarHelper.exportClassToCalendar(context, session, strings)) {
                                         viewModel.emitMessage(strings.noCalendarAppMsg)
                                     }
                                 },
@@ -443,7 +458,7 @@ fun AppShell(
                                 onCycleStatus = { viewModel.cycleAssignmentStatus(it) },
                                 onToggleReminder = { viewModel.toggleAssignmentReminder(it) },
                                 onExportToCalendar = { task ->
-                                    if (!CalendarHelper.exportAssignmentToCalendar(context, task)) {
+                                    if (!CalendarHelper.exportAssignmentToCalendar(context, task, strings)) {
                                         viewModel.emitMessage(strings.noCalendarAppMsg)
                                     }
                                 },
@@ -455,7 +470,7 @@ fun AppShell(
                                 onEditExam = { activeSheet = ActiveSheet.ExamForm(it) },
                                 onToggleReminder = { viewModel.toggleExamReminder(it) },
                                 onExportToCalendar = { exam ->
-                                    if (!CalendarHelper.exportExamToCalendar(context, exam)) {
+                                    if (!CalendarHelper.exportExamToCalendar(context, exam, strings)) {
                                         viewModel.emitMessage(strings.noCalendarAppMsg)
                                     }
                                 },
@@ -538,6 +553,7 @@ fun AppShell(
             isSaving = isSaving,
             findConflict = viewModel::findClassConflict,
             onSave = { session ->
+                requestNotificationIfNeeded(session.reminderEnabled)
                 viewModel.saveClassSession(session) { activeSheet = null }
             },
             onDismiss = { activeSheet = null },
@@ -546,6 +562,7 @@ fun AppShell(
             existing = sheet.existing,
             isSaving = isSaving,
             onSave = { assignment ->
+                requestNotificationIfNeeded(assignment.reminderEnabled)
                 viewModel.saveAssignment(assignment) { activeSheet = null }
             },
             onDismiss = { activeSheet = null },
@@ -554,6 +571,7 @@ fun AppShell(
             existing = sheet.existing,
             isSaving = isSaving,
             onSave = { exam ->
+                requestNotificationIfNeeded(exam.reminderEnabled)
                 viewModel.saveExam(exam) { activeSheet = null }
             },
             onDismiss = { activeSheet = null },

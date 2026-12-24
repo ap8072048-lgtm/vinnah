@@ -28,505 +28,527 @@ enum class ThemeMode(val labelKey: String) {
 }
 
 @Immutable
-data class AppStrings(
-    val language: AppLanguage,
+interface AppStrings {
+    val language: AppLanguage
     // App & Nav
-    val appName: String,
-    val tabToday: String,
-    val tabTimetable: String,
-    val tabTasks: String,
-    val tabExams: String,
-    val tabSettings: String,
-    val addItem: String,
-    val addClass: String,
-    val addTask: String,
-    val addExam: String,
-    val cancel: String,
-    val save: String,
-    val update: String,
-    val delete: String,
-    val edit: String,
-    val ok: String,
-    val muted: String,
-    val searchPlaceholder: String,
-    val clearSearch: String,
-    val alertsTitle: String,
-    val focusTimerTitle: String,
-    val loadingSchedule: String,
-    val loadingTimetable: String,
-    val loadingAssignments: String,
-    val loadingExams: String,
+    val appName: String
+    val tabToday: String
+    val tabTimetable: String
+    val tabTasks: String
+    val tabExams: String
+    val tabSettings: String
+    val addItem: String
+    val addClass: String
+    val addTask: String
+    val addExam: String
+    val cancel: String
+    val save: String
+    val update: String
+    val delete: String
+    val edit: String
+    val ok: String
+    val muted: String
+    val searchPlaceholder: String
+    val clearSearch: String
+    val alertsTitle: String
+    val focusTimerTitle: String
+    val loadingSchedule: String
+    val loadingTimetable: String
+    val loadingAssignments: String
+    val loadingExams: String
     // Greetings
-    val goodMorning: String,
-    val goodAfternoon: String,
-    val goodEvening: String,
-    val defaultStudentName: String,
+    val goodMorning: String
+    val goodAfternoon: String
+    val goodEvening: String
+    val defaultStudentName: String
     // Days
-    val dayShortLabels: List<Pair<Int, String>>,
-    val dayFullNames: Map<Int, String>,
+    val dayShortLabels: List<Pair<Int, String>>
+    val dayFullNames: Map<Int, String>
     // Dashboard / Today
-    val classesToday: String,
-    val pendingTasks: String,
-    val overdueWord: String,
-    val nextExam: String,
-    val inSessionNow: String,
-    val upNextToday: String,
-    val nextDeadline: String,
-    val getStarted: String,
-    val buildSemesterTitle: String,
-    val buildSemesterSubtitle: String,
-    val todaysTimetable: String,
-    val fullWeek: String,
-    val urgentDeadlines: String,
-    val allTasks: String,
-    val upcomingExams: String,
-    val viewAll: String,
-    val noClassesTodayTitle: String,
-    val noClassesTodayDesc: String,
-    val allCaughtUpTitle: String,
-    val allCaughtUpDesc: String,
-    val noExamsTitle: String,
-    val noExamsDesc: String,
-    val statusNow: String,
-    val statusDone: String,
-    val statusUpNext: String,
-    val addToCalendar: String,
-    val shareSchedule: String,
+    val classesToday: String
+    val pendingTasks: String
+    val overdueWord: String
+    val nextExam: String
+    val inSessionNow: String
+    val upNextToday: String
+    val nextDeadline: String
+    val getStarted: String
+    val buildSemesterTitle: String
+    val buildSemesterSubtitle: String
+    val todaysTimetable: String
+    val fullWeek: String
+    val urgentDeadlines: String
+    val allTasks: String
+    val upcomingExams: String
+    val viewAll: String
+    val noClassesTodayTitle: String
+    val noClassesTodayDesc: String
+    val allCaughtUpTitle: String
+    val allCaughtUpDesc: String
+    val noExamsTitle: String
+    val noExamsDesc: String
+    val statusNow: String
+    val statusDone: String
+    val statusUpNext: String
+    val addToCalendar: String
+    val shareSchedule: String
     // Timetable
-    val timetableTitle: String,
-    val dayView: String,
-    val weekView: String,
-    val todayTag: String,
-    val freeDay: String,
-    val noClassesFreeDesc: String,
-    val weeklyHoursLabel: (String) -> String,
-    val recurringCount: (Int) -> String,
-    val classesCount: (Int) -> String,
-    val overlapWarning: String,
+    val timetableTitle: String
+    val dayView: String
+    val weekView: String
+    val todayTag: String
+    val freeDay: String
+    val noClassesFreeDesc: String
+    val weeklyHoursLabel: (String) -> String
+    val recurringCount: (Int) -> String
+    val classesCount: (Int) -> String
+    val overlapWarning: String
     // Assignments
-    val assignmentsTitle: String,
-    val filterAll: String,
-    val filterPending: String,
-    val filterInProgress: String,
-    val filterOverdue: String,
-    val filterDone: String,
-    val sortDueDate: String,
-    val sortPriority: String,
-    val sortCourse: String,
-    val completedProgress: (Int, Int) -> String,
-    val noAssignmentsYet: String,
-    val noMatchingAssignments: String,
-    val noAssignmentsDesc: String,
-    val noMatchingDesc: String,
-    val completedPrefix: String,
-    val dueWord: String,
-    val markComplete: String,
-    val markIncomplete: String,
+    val assignmentsTitle: String
+    val filterAll: String
+    val filterPending: String
+    val filterInProgress: String
+    val filterOverdue: String
+    val filterDone: String
+    val sortDueDate: String
+    val sortPriority: String
+    val sortCourse: String
+    val completedProgress: (Int, Int) -> String
+    val noAssignmentsYet: String
+    val noMatchingAssignments: String
+    val noAssignmentsDesc: String
+    val noMatchingDesc: String
+    val completedPrefix: String
+    val dueWord: String
+    val markComplete: String
+    val markIncomplete: String
     // Exams
-    val examScheduleTitle: String,
-    val examSubtitle: String,
-    val upcoming: String,
-    val past: String,
-    val noPastExams: String,
-    val noUpcomingExams: String,
-    val noPastExamsDesc: String,
-    val noUpcomingExamsDesc: String,
-    val scheduleExam: String,
-    val nextBadgePrefix: String,
+    val examScheduleTitle: String
+    val examSubtitle: String
+    val upcoming: String
+    val past: String
+    val noPastExams: String
+    val noUpcomingExams: String
+    val noPastExamsDesc: String
+    val noUpcomingExamsDesc: String
+    val scheduleExam: String
+    val nextBadgePrefix: String
     // Quick Add
-    val quickAddTitle: String,
-    val quickAddSubtitle: String,
-    val quickAddClassTitle: String,
-    val quickAddClassDesc: String,
-    val quickAddTaskTitle: String,
-    val quickAddTaskDesc: String,
-    val quickAddExamTitle: String,
-    val quickAddExamDesc: String,
+    val quickAddTitle: String
+    val quickAddSubtitle: String
+    val quickAddClassTitle: String
+    val quickAddClassDesc: String
+    val quickAddTaskTitle: String
+    val quickAddTaskDesc: String
+    val quickAddExamTitle: String
+    val quickAddExamDesc: String
     // Forms
-    val addClassTitle: String,
-    val editClassTitle: String,
-    val courseCodeLabel: String,
-    val courseTitleLabel: String,
-    val dayOfWeekLabel: String,
-    val startTimeLabel: String,
-    val endTimeLabel: String,
-    val roomLabel: String,
-    val instructorLabel: String,
-    val colorAccentLabel: String,
-    val classReminderLabel: String,
-    val notesOptionalLabel: String,
-    val saveClassBtn: String,
-    val updateClassBtn: String,
-    val addAssignmentTitle: String,
-    val editAssignmentTitle: String,
-    val assignmentTitleLabel: String,
-    val dueDateTimeLabel: String,
-    val priorityLabel: String,
-    val statusLabel: String,
-    val detailsLabel: String,
-    val deadlineReminderLabel: String,
-    val saveAssignmentBtn: String,
-    val updateAssignmentBtn: String,
-    val scheduleExamTitle: String,
-    val editExamTitle: String,
-    val examSubjectLabel: String,
-    val seatRowLabel: String,
-    val venueLabel: String,
-    val examTypeLabel: String,
-    val dateStartTimeLabel: String,
-    val durationLabel: String,
-    val studyTopicsLabel: String,
-    val examReminderLabel: String,
-    val saveExamBtn: String,
-    val updateExamBtn: String,
+    val addClassTitle: String
+    val editClassTitle: String
+    val courseCodeLabel: String
+    val courseTitleLabel: String
+    val dayOfWeekLabel: String
+    val startTimeLabel: String
+    val endTimeLabel: String
+    val roomLabel: String
+    val instructorLabel: String
+    val colorAccentLabel: String
+    val classReminderLabel: String
+    val notesOptionalLabel: String
+    val saveClassBtn: String
+    val updateClassBtn: String
+    val addAssignmentTitle: String
+    val editAssignmentTitle: String
+    val assignmentTitleLabel: String
+    val dueDateTimeLabel: String
+    val priorityLabel: String
+    val statusLabel: String
+    val detailsLabel: String
+    val deadlineReminderLabel: String
+    val saveAssignmentBtn: String
+    val updateAssignmentBtn: String
+    val scheduleExamTitle: String
+    val editExamTitle: String
+    val examSubjectLabel: String
+    val seatRowLabel: String
+    val venueLabel: String
+    val examTypeLabel: String
+    val dateStartTimeLabel: String
+    val durationLabel: String
+    val studyTopicsLabel: String
+    val examReminderLabel: String
+    val saveExamBtn: String
+    val updateExamBtn: String
     // Settings
-    val settingsTitle: String,
-    val accountSyncSection: String,
-    val signedOutBannerTitle: String,
-    val signedOutBannerDesc: String,
-    val signInWithGoogle: String,
-    val signingIn: String,
-    val syncedWithGoogle: String,
-    val syncNowButton: String,
-    val localItemsWaiting: (Int) -> String,
-    val signOut: String,
-    val languageSection: String,
-    val languageDesc: String,
-    val appearanceSection: String,
-    val themeSystem: String,
-    val themeLight: String,
-    val themeDark: String,
-    val profileSection: String,
-    val displayNameLabel: String,
-    val institutionLabel: String,
-    val remindersSection: String,
-    val deviceAlertsLabel: String,
-    val permissionGranted: String,
-    val permissionNeeded: String,
-    val allowNotifications: String,
-    val defaultLeadTimeLabel: String,
-    val testAlertButton: String,
-    val saveSettingsButton: String,
-    val toolsDataSection: String,
-    val shareScheduleDesc: String,
-    val loadSampleTitle: String,
-    val loadSampleDesc: String,
-    val clearCompletedTitle: String,
-    val clearCompletedDesc: String,
-    val openFocusTimerTitle: String,
-    val openFocusTimerDesc: String,
-    val modeLocalBadge: String,
-    val modeCloudBadge: String,
+    val settingsTitle: String
+    val accountSyncSection: String
+    val signedOutBannerTitle: String
+    val signedOutBannerDesc: String
+    val signInWithGoogle: String
+    val signingIn: String
+    val syncedWithGoogle: String
+    val syncNowButton: String
+    val localItemsWaiting: (Int) -> String
+    val signOut: String
+    val languageSection: String
+    val languageDesc: String
+    val appearanceSection: String
+    val themeSystem: String
+    val themeLight: String
+    val themeDark: String
+    val profileSection: String
+    val displayNameLabel: String
+    val institutionLabel: String
+    val remindersSection: String
+    val deviceAlertsLabel: String
+    val permissionGranted: String
+    val permissionNeeded: String
+    val allowNotifications: String
+    val defaultLeadTimeLabel: String
+    val testAlertButton: String
+    val saveSettingsButton: String
+    val toolsDataSection: String
+    val shareScheduleDesc: String
+    val loadSampleTitle: String
+    val loadSampleDesc: String
+    val clearCompletedTitle: String
+    val clearCompletedDesc: String
+    val openFocusTimerTitle: String
+    val openFocusTimerDesc: String
+    val modeLocalBadge: String
+    val modeCloudBadge: String
     // Alerts sheet
-    val alertsSubtitle: String,
-    val noAlertsTitle: String,
-    val noAlertsDesc: String,
-    val overdueAssignmentsHeader: String,
-    val upcomingClassesHeader: String,
-    val approachingExamsHeader: String,
+    val alertsSubtitle: String
+    val noAlertsTitle: String
+    val noAlertsDesc: String
+    val overdueAssignmentsHeader: String
+    val upcomingClassesHeader: String
+    val approachingExamsHeader: String
     // Focus timer
-    val focusSubtitle: String,
-    val focusPresetQuick: String,
-    val focusPresetPomodoro: String,
-    val focusPresetDeep: String,
-    val focusPhaseStudy: String,
-    val focusPhaseBreak: String,
-    val focusStart: String,
-    val focusPause: String,
-    val focusReset: String,
-    val focusLabelPlaceholder: String,
-    val focusCompleteMsg: String,
+    val focusSubtitle: String
+    val focusPresetQuick: String
+    val focusPresetPomodoro: String
+    val focusPresetDeep: String
+    val focusPhaseStudy: String
+    val focusPhaseBreak: String
+    val focusStart: String
+    val focusPause: String
+    val focusReset: String
+    val focusLabelPlaceholder: String
+    val focusCompleteMsg: String
     // Confirm dialogs
-    val deleteClassTitle: String,
-    val deleteTaskTitle: String,
-    val deleteExamTitle: String,
-    val clearCompletedDialogTitle: String,
-    val clearCompletedDialogMsg: (Int) -> String,
-    val confirmDeleteMsg: (String) -> String,
+    val deleteClassTitle: String
+    val deleteTaskTitle: String
+    val deleteExamTitle: String
+    val clearCompletedDialogTitle: String
+    val clearCompletedDialogMsg: (Int) -> String
+    val confirmDeleteMsg: (String) -> String
     // Feedback / validation
-    val enterCourseCodeErr: String,
-    val enterCourseTitleErr: String,
-    val endAfterStartErr: String,
-    val enterAssignmentTitleErr: String,
-    val enterExamSubjectErr: String,
-    val enterNameErr: String,
-    val testSentMsg: String,
-    val grantNotifErr: String,
-    val prefsSavedMsg: String,
-    val sampleAddedMsg: String,
-    val clearedCompletedMsg: (Int) -> String,
-    val syncedToCloudMsg: (Int) -> String,
-    val reminderEnabledMsg: String,
-    val reminderMutedMsg: String,
-    val noCalendarAppMsg: String,
-    val localModeShort: String,
-    val cloudModeShort: String,
+    val enterCourseCodeErr: String
+    val enterCourseTitleErr: String
+    val endAfterStartErr: String
+    val enterAssignmentTitleErr: String
+    val enterExamSubjectErr: String
+    val enterNameErr: String
+    val testSentMsg: String
+    val grantNotifErr: String
+    val prefsSavedMsg: String
+    val sampleAddedMsg: String
+    val clearedCompletedMsg: (Int) -> String
+    val syncedToCloudMsg: (Int) -> String
+    val reminderEnabledMsg: String
+    val reminderMutedMsg: String
+    val noCalendarAppMsg: String
+    val localModeShort: String
+    val cloudModeShort: String
     // Enums
-    val priorityLabelOf: (AssignmentPriority) -> String,
-    val statusLabelOf: (AssignmentStatus) -> String,
-    val examTypeLabelOf: (ExamType) -> String,
+    val priorityLabelOf: (AssignmentPriority) -> String
+    val statusLabelOf: (AssignmentStatus) -> String
+    val examTypeLabelOf: (ExamType) -> String
     // Relative / time helpers
-    val atTime: String,
-    val minBefore: (Long) -> String,
-    val oneHrBefore: String,
-    val hrsBefore: (Long) -> String,
-    val oneDayBefore: String,
-    val daysBefore: (Long) -> String,
-    val wkBefore: (Long) -> String,
-    val dayLeft: String,
-    val daysLeft: String,
-    val hrLeft: String,
-    val hrsLeft: String,
-    val minLeft: String,
-    val liveWord: String,
-    val overdueByMin: (Long) -> String,
-    val overdueByHr: (Long) -> String,
-    val overdueByOneDay: String,
-    val overdueByDays: (Long) -> String,
-    val dueInMin: (Long) -> String,
-    val inHrs: (Long) -> String,
-    val tomorrowAt: (String) -> String,
-    val todayAt: (String) -> String,
-    val inDays: (Long) -> String,
-)
+    val atTime: String
+    val minBefore: (Long) -> String
+    val oneHrBefore: String
+    val hrsBefore: (Long) -> String
+    val oneDayBefore: String
+    val daysBefore: (Long) -> String
+    val wkBefore: (Long) -> String
+    val dayLeft: String
+    val daysLeft: String
+    val hrLeft: String
+    val hrsLeft: String
+    val minLeft: String
+    val liveWord: String
+    val overdueByMin: (Long) -> String
+    val overdueByHr: (Long) -> String
+    val overdueByOneDay: String
+    val overdueByDays: (Long) -> String
+    val dueInMin: (Long) -> String
+    val inHrs: (Long) -> String
+    val tomorrowAt: (String) -> String
+    val todayAt: (String) -> String
+    val inDays: (Long) -> String
+    // Notifications & Calendar export
+    val notifChannelName: String
+    val notifChannelDesc: String
+    val notifDefaultTitle: String
+    val notifDefaultMessage: String
+    val notifDefaultCategory: String
+    val notifClassCategory: String
+    val notifClassMessage: (String, String) -> String
+    val notifTaskTitle: (String) -> String
+    val notifTaskMessage: (String, String) -> String
+    val notifTaskCategory: String
+    val notifExamTitle: (String) -> String
+    val notifTestTitle: String
+    val notifTestMessage: String
+    val notifTestCategory: String
+    val calendarInstructorPrefix: String
+    val calendarSeatPrefix: String
+    val removedItemMsg: (String) -> String
+    val loadErrorMsg: String
+    val saveErrorMsg: String
+    val updateErrorMsg: String
+    val deleteErrorMsg: String
+}
 
-val EnglishStrings = AppStrings(
-    language = AppLanguage.ENGLISH,
-    appName = "Student Reminder",
-    tabToday = "Today",
-    tabTimetable = "Timetable",
-    tabTasks = "Tasks",
-    tabExams = "Exams",
-    tabSettings = "Settings",
-    addItem = "Add item",
-    addClass = "Add Class",
-    addTask = "Add Task",
-    addExam = "Add Exam",
-    cancel = "Cancel",
-    save = "Save",
-    update = "Update",
-    delete = "Delete",
-    edit = "Edit",
-    ok = "OK",
-    muted = "Muted",
-    searchPlaceholder = "Search by title or course code",
-    clearSearch = "Clear search",
-    alertsTitle = "Alerts",
-    focusTimerTitle = "Focus Timer",
-    loadingSchedule = "Loading your schedule…",
-    loadingTimetable = "Loading your timetable…",
-    loadingAssignments = "Loading assignments…",
-    loadingExams = "Loading exam schedule…",
-    goodMorning = "Good morning",
-    goodAfternoon = "Good afternoon",
-    goodEvening = "Good evening",
-    defaultStudentName = "Student",
-    dayShortLabels = listOf(1 to "Mon", 2 to "Tue", 3 to "Wed", 4 to "Thu", 5 to "Fri", 6 to "Sat", 7 to "Sun"),
-    dayFullNames = mapOf(
+object EnglishStrings : AppStrings {
+    override val language = AppLanguage.ENGLISH
+    override val appName = "Student Reminder"
+    override val tabToday = "Today"
+    override val tabTimetable = "Timetable"
+    override val tabTasks = "Tasks"
+    override val tabExams = "Exams"
+    override val tabSettings = "Settings"
+    override val addItem = "Add item"
+    override val addClass = "Add Class"
+    override val addTask = "Add Task"
+    override val addExam = "Add Exam"
+    override val cancel = "Cancel"
+    override val save = "Save"
+    override val update = "Update"
+    override val delete = "Delete"
+    override val edit = "Edit"
+    override val ok = "OK"
+    override val muted = "Muted"
+    override val searchPlaceholder = "Search by title or course code"
+    override val clearSearch = "Clear search"
+    override val alertsTitle = "Alerts"
+    override val focusTimerTitle = "Focus Timer"
+    override val loadingSchedule = "Loading your schedule…"
+    override val loadingTimetable = "Loading your timetable…"
+    override val loadingAssignments = "Loading assignments…"
+    override val loadingExams = "Loading exam schedule…"
+    override val goodMorning = "Good morning"
+    override val goodAfternoon = "Good afternoon"
+    override val goodEvening = "Good evening"
+    override val defaultStudentName = "Student"
+    override val dayShortLabels = listOf(1 to "Mon", 2 to "Tue", 3 to "Wed", 4 to "Thu", 5 to "Fri", 6 to "Sat", 7 to "Sun")
+    override val dayFullNames = mapOf(
         1 to "Monday", 2 to "Tuesday", 3 to "Wednesday", 4 to "Thursday",
         5 to "Friday", 6 to "Saturday", 7 to "Sunday",
-    ),
-    classesToday = "Classes Today",
-    pendingTasks = "Pending Tasks",
-    overdueWord = "Overdue",
-    nextExam = "Next Exam",
-    inSessionNow = "IN SESSION NOW",
-    upNextToday = "UP NEXT TODAY",
-    nextDeadline = "NEXT DEADLINE",
-    getStarted = "GET STARTED",
-    buildSemesterTitle = "Build your semester plan",
-    buildSemesterSubtitle = "Tap here to add your first class, assignment, or exam and let reminders keep you on track.",
-    todaysTimetable = "Today's Timetable",
-    fullWeek = "Full week",
-    urgentDeadlines = "Urgent Deadlines",
-    allTasks = "All tasks",
-    upcomingExams = "Upcoming Exams",
-    viewAll = "View all",
-    noClassesTodayTitle = "No classes scheduled today",
-    noClassesTodayDesc = "Enjoy a clear study block or add your recurring lectures to build your daily timetable.",
-    allCaughtUpTitle = "You're all caught up",
-    allCaughtUpDesc = "Add assignments and due dates so you get reminded well before submission deadlines.",
-    noExamsTitle = "No exams on the calendar",
-    noExamsDesc = "Record midterms, finals, and lab tests to track countdowns, halls, and seat numbers.",
-    statusNow = "Now",
-    statusDone = "Done",
-    statusUpNext = "Up next",
-    addToCalendar = "Add to Calendar",
-    shareSchedule = "Share Schedule",
-    timetableTitle = "Class Timetable",
-    dayView = "Day",
-    weekView = "Week",
-    todayTag = "TODAY",
-    freeDay = "Free",
-    noClassesFreeDesc = "No lectures scheduled yet. Add a class session with its time, room, and reminder alert.",
-    weeklyHoursLabel = { "$it / week" },
-    recurringCount = { if (it == 1) "1 recurring class" else "$it recurring classes" },
-    classesCount = { if (it == 1) "1 class" else "$it classes" },
-    overlapWarning = "This time overlaps another class on the same day.",
-    assignmentsTitle = "Assignments",
-    filterAll = "All",
-    filterPending = "Pending",
-    filterInProgress = "In Progress",
-    filterOverdue = "Overdue",
-    filterDone = "Done",
-    sortDueDate = "Due date",
-    sortPriority = "Priority",
-    sortCourse = "Course",
-    completedProgress = { done, total -> "$done of $total completed" },
-    noAssignmentsYet = "No assignments yet",
-    noMatchingAssignments = "No matching assignments",
-    noAssignmentsDesc = "Track essays, labs, and problem sets with priorities and automatic deadline alerts.",
-    noMatchingDesc = "Try clearing your search or switching the filter chip above.",
-    completedPrefix = "Completed",
-    dueWord = "Due",
-    markComplete = "Mark complete",
-    markIncomplete = "Mark incomplete",
-    examScheduleTitle = "Exam Schedule",
-    examSubtitle = "Countdowns, halls, and seat details",
-    upcoming = "Upcoming",
-    past = "Past",
-    noPastExams = "No past exams recorded",
-    noUpcomingExams = "No upcoming exams",
-    noPastExamsDesc = "Completed exams move here automatically once their scheduled time finishes.",
-    noUpcomingExamsDesc = "Add midterms, finals, quizzes, and lab tests to keep exam dates, venues, and seats in one place.",
-    scheduleExam = "Schedule exam",
-    nextBadgePrefix = "NEXT",
-    quickAddTitle = "Add to your planner",
-    quickAddSubtitle = "Stay ahead with synced schedules and automatic reminders.",
-    quickAddClassTitle = "Class Session",
-    quickAddClassDesc = "Add a recurring weekly lecture, lab, or tutorial",
-    quickAddTaskTitle = "Assignment Deadline",
-    quickAddTaskDesc = "Track coursework, due dates, priority, and progress",
-    quickAddExamTitle = "Examination",
-    quickAddExamDesc = "Schedule midterms, finals, quizzes with venue & seat",
-    addClassTitle = "Add Class Session",
-    editClassTitle = "Edit Class Session",
-    courseCodeLabel = "Code *",
-    courseTitleLabel = "Course title *",
-    dayOfWeekLabel = "Day of week",
-    startTimeLabel = "Start",
-    endTimeLabel = "End",
-    roomLabel = "Room / Hall",
-    instructorLabel = "Instructor",
-    colorAccentLabel = "Color accent",
-    classReminderLabel = "Class reminder",
-    notesOptionalLabel = "Notes (optional)",
-    saveClassBtn = "Save Class",
-    updateClassBtn = "Update Class",
-    addAssignmentTitle = "Add Assignment",
-    editAssignmentTitle = "Edit Assignment",
-    assignmentTitleLabel = "Assignment title *",
-    dueDateTimeLabel = "Due date & time",
-    priorityLabel = "Priority",
-    statusLabel = "Progress status",
-    detailsLabel = "Details & instructions",
-    deadlineReminderLabel = "Deadline reminder",
-    saveAssignmentBtn = "Save Assignment",
-    updateAssignmentBtn = "Update Assignment",
-    scheduleExamTitle = "Schedule Exam",
-    editExamTitle = "Edit Exam",
-    examSubjectLabel = "Subject / Paper title *",
-    seatRowLabel = "Seat / Row",
-    venueLabel = "Venue / Examination Hall",
-    examTypeLabel = "Exam type",
-    dateStartTimeLabel = "Date & start time",
-    durationLabel = "Duration",
-    studyTopicsLabel = "Study topics & allowed items",
-    examReminderLabel = "Exam reminder",
-    saveExamBtn = "Save Exam",
-    updateExamBtn = "Update Exam",
-    settingsTitle = "Settings",
-    accountSyncSection = "Google Account & Cloud Sync",
-    signedOutBannerTitle = "Back up & sync your planner",
-    signedOutBannerDesc = "You are using local mode right now. Sign in with Google to back up your classes, assignments, and exams across devices.",
-    signInWithGoogle = "Sign in with Google",
-    signingIn = "Signing in…",
-    syncedWithGoogle = "Synced to your Google account",
-    syncNowButton = "Sync Local Data",
-    localItemsWaiting = { if (it == 1) "1 local item ready to sync" else "$it local items ready to sync" },
-    signOut = "Sign out",
-    languageSection = "Language · Lugha",
-    languageDesc = "Switch instantly between English and Kiswahili.",
-    appearanceSection = "Appearance",
-    themeSystem = "System",
-    themeLight = "Light",
-    themeDark = "Dark",
-    profileSection = "Student Profile",
-    displayNameLabel = "Display name",
-    institutionLabel = "School / University",
-    remindersSection = "Reminders & Notifications",
-    deviceAlertsLabel = "Device reminder alerts",
-    permissionGranted = "Notifications allowed",
-    permissionNeeded = "Permission needed on Android 13+",
-    allowNotifications = "Allow Notifications",
-    defaultLeadTimeLabel = "Default class reminder lead time",
-    testAlertButton = "Test Alert",
-    saveSettingsButton = "Save Settings",
-    toolsDataSection = "Study Tools & Schedule Data",
-    shareScheduleDesc = "Export a clean text summary of your classes, tasks, and exams.",
-    loadSampleTitle = "Add Sample Schedule",
-    loadSampleDesc = "Insert example classes, assignments, and exams to explore the app.",
-    clearCompletedTitle = "Clear Completed Tasks",
-    clearCompletedDesc = "Remove all finished assignments from your task list.",
-    openFocusTimerTitle = "Study Focus Timer",
-    openFocusTimerDesc = "Launch a Pomodoro study session with breaks.",
-    modeLocalBadge = "LOCAL",
-    modeCloudBadge = "SYNCED",
-    alertsSubtitle = "Overdue deadlines, today's classes, and approaching exams.",
-    noAlertsTitle = "No urgent alerts",
-    noAlertsDesc = "Everything looks calm right now. You'll see overdue tasks and upcoming exams here.",
-    overdueAssignmentsHeader = "Overdue Assignments",
-    upcomingClassesHeader = "Today's Remaining Classes",
-    approachingExamsHeader = "Exams Within 7 Days",
-    focusSubtitle = "Stay deeply focused on your coursework with timed breaks.",
-    focusPresetQuick = "15 / 3",
-    focusPresetPomodoro = "25 / 5",
-    focusPresetDeep = "50 / 10",
-    focusPhaseStudy = "STUDY FOCUS",
-    focusPhaseBreak = "SHORT BREAK",
-    focusStart = "Start",
-    focusPause = "Pause",
-    focusReset = "Reset",
-    focusLabelPlaceholder = "What are you studying? (e.g., CSC 301 revision)",
-    focusCompleteMsg = "Session complete! Great work.",
-    deleteClassTitle = "Delete class?",
-    deleteTaskTitle = "Delete assignment?",
-    deleteExamTitle = "Delete exam?",
-    clearCompletedDialogTitle = "Clear completed tasks?",
-    clearCompletedDialogMsg = { "Remove $it completed assignment(s) from your list?" },
-    confirmDeleteMsg = { "Remove \"$it\" and cancel its reminder?" },
-    enterCourseCodeErr = "Please enter a course code.",
-    enterCourseTitleErr = "Please enter a course title.",
-    endAfterStartErr = "End time must be after start time.",
-    enterAssignmentTitleErr = "Please enter an assignment title.",
-    enterExamSubjectErr = "Please enter the exam subject.",
-    enterNameErr = "Please enter your name.",
-    testSentMsg = "Test notification sent",
-    grantNotifErr = "Please grant notification permission in system settings.",
-    prefsSavedMsg = "Preferences saved",
-    sampleAddedMsg = "Sample student schedule added",
-    clearedCompletedMsg = { "Removed $it completed task(s)" },
-    syncedToCloudMsg = { "Synced $it item(s) to Google Cloud" },
-    reminderEnabledMsg = "Reminder enabled",
-    reminderMutedMsg = "Reminder muted",
-    noCalendarAppMsg = "No calendar app available on this device.",
-    localModeShort = "Local Mode",
-    cloudModeShort = "Google Synced",
-    priorityLabelOf = {
+    )
+    override val classesToday = "Classes Today"
+    override val pendingTasks = "Pending Tasks"
+    override val overdueWord = "Overdue"
+    override val nextExam = "Next Exam"
+    override val inSessionNow = "IN SESSION NOW"
+    override val upNextToday = "UP NEXT TODAY"
+    override val nextDeadline = "NEXT DEADLINE"
+    override val getStarted = "GET STARTED"
+    override val buildSemesterTitle = "Build your semester plan"
+    override val buildSemesterSubtitle = "Tap here to add your first class, assignment, or exam and let reminders keep you on track."
+    override val todaysTimetable = "Today's Timetable"
+    override val fullWeek = "Full week"
+    override val urgentDeadlines = "Urgent Deadlines"
+    override val allTasks = "All tasks"
+    override val upcomingExams = "Upcoming Exams"
+    override val viewAll = "View all"
+    override val noClassesTodayTitle = "No classes scheduled today"
+    override val noClassesTodayDesc = "Enjoy a clear study block or add your recurring lectures to build your daily timetable."
+    override val allCaughtUpTitle = "You're all caught up"
+    override val allCaughtUpDesc = "Add assignments and due dates so you get reminded well before submission deadlines."
+    override val noExamsTitle = "No exams on the calendar"
+    override val noExamsDesc = "Record midterms, finals, and lab tests to track countdowns, halls, and seat numbers."
+    override val statusNow = "Now"
+    override val statusDone = "Done"
+    override val statusUpNext = "Up next"
+    override val addToCalendar = "Add to Calendar"
+    override val shareSchedule = "Share Schedule"
+    override val timetableTitle = "Class Timetable"
+    override val dayView = "Day"
+    override val weekView = "Week"
+    override val todayTag = "TODAY"
+    override val freeDay = "Free"
+    override val noClassesFreeDesc = "No lectures scheduled yet. Add a class session with its time, room, and reminder alert."
+    override val weeklyHoursLabel: (String) -> String = { "$it / week" }
+    override val recurringCount: (Int) -> String = { if (it == 1) "1 recurring class" else "$it recurring classes" }
+    override val classesCount: (Int) -> String = { if (it == 1) "1 class" else "$it classes" }
+    override val overlapWarning = "This time overlaps another class on the same day."
+    override val assignmentsTitle = "Assignments"
+    override val filterAll = "All"
+    override val filterPending = "Pending"
+    override val filterInProgress = "In Progress"
+    override val filterOverdue = "Overdue"
+    override val filterDone = "Done"
+    override val sortDueDate = "Due date"
+    override val sortPriority = "Priority"
+    override val sortCourse = "Course"
+    override val completedProgress: (Int, Int) -> String = { done, total -> "$done of $total completed" }
+    override val noAssignmentsYet = "No assignments yet"
+    override val noMatchingAssignments = "No matching assignments"
+    override val noAssignmentsDesc = "Track essays, labs, and problem sets with priorities and automatic deadline alerts."
+    override val noMatchingDesc = "Try clearing your search or switching the filter chip above."
+    override val completedPrefix = "Completed"
+    override val dueWord = "Due"
+    override val markComplete = "Mark complete"
+    override val markIncomplete = "Mark incomplete"
+    override val examScheduleTitle = "Exam Schedule"
+    override val examSubtitle = "Countdowns, halls, and seat details"
+    override val upcoming = "Upcoming"
+    override val past = "Past"
+    override val noPastExams = "No past exams recorded"
+    override val noUpcomingExams = "No upcoming exams"
+    override val noPastExamsDesc = "Completed exams move here automatically once their scheduled time finishes."
+    override val noUpcomingExamsDesc = "Add midterms, finals, quizzes, and lab tests to keep exam dates, venues, and seats in one place."
+    override val scheduleExam = "Schedule exam"
+    override val nextBadgePrefix = "NEXT"
+    override val quickAddTitle = "Add to your planner"
+    override val quickAddSubtitle = "Stay ahead with synced schedules and automatic reminders."
+    override val quickAddClassTitle = "Class Session"
+    override val quickAddClassDesc = "Add a recurring weekly lecture, lab, or tutorial"
+    override val quickAddTaskTitle = "Assignment Deadline"
+    override val quickAddTaskDesc = "Track coursework, due dates, priority, and progress"
+    override val quickAddExamTitle = "Examination"
+    override val quickAddExamDesc = "Schedule midterms, finals, quizzes with venue & seat"
+    override val addClassTitle = "Add Class Session"
+    override val editClassTitle = "Edit Class Session"
+    override val courseCodeLabel = "Code *"
+    override val courseTitleLabel = "Course title *"
+    override val dayOfWeekLabel = "Day of week"
+    override val startTimeLabel = "Start"
+    override val endTimeLabel = "End"
+    override val roomLabel = "Room / Hall"
+    override val instructorLabel = "Instructor"
+    override val colorAccentLabel = "Color accent"
+    override val classReminderLabel = "Class reminder"
+    override val notesOptionalLabel = "Notes (optional)"
+    override val saveClassBtn = "Save Class"
+    override val updateClassBtn = "Update Class"
+    override val addAssignmentTitle = "Add Assignment"
+    override val editAssignmentTitle = "Edit Assignment"
+    override val assignmentTitleLabel = "Assignment title *"
+    override val dueDateTimeLabel = "Due date & time"
+    override val priorityLabel = "Priority"
+    override val statusLabel = "Progress status"
+    override val detailsLabel = "Details & instructions"
+    override val deadlineReminderLabel = "Deadline reminder"
+    override val saveAssignmentBtn = "Save Assignment"
+    override val updateAssignmentBtn = "Update Assignment"
+    override val scheduleExamTitle = "Schedule Exam"
+    override val editExamTitle = "Edit Exam"
+    override val examSubjectLabel = "Subject / Paper title *"
+    override val seatRowLabel = "Seat / Row"
+    override val venueLabel = "Venue / Examination Hall"
+    override val examTypeLabel = "Exam type"
+    override val dateStartTimeLabel = "Date & start time"
+    override val durationLabel = "Duration"
+    override val studyTopicsLabel = "Study topics & allowed items"
+    override val examReminderLabel = "Exam reminder"
+    override val saveExamBtn = "Save Exam"
+    override val updateExamBtn = "Update Exam"
+    override val settingsTitle = "Settings"
+    override val accountSyncSection = "Google Account & Cloud Sync"
+    override val signedOutBannerTitle = "Back up & sync your planner"
+    override val signedOutBannerDesc = "You are using local mode right now. Sign in with Google to back up your classes, assignments, and exams across devices."
+    override val signInWithGoogle = "Sign in with Google"
+    override val signingIn = "Signing in…"
+    override val syncedWithGoogle = "Synced to your Google account"
+    override val syncNowButton = "Sync Local Data"
+    override val localItemsWaiting: (Int) -> String = { if (it == 1) "1 local item ready to sync" else "$it local items ready to sync" }
+    override val signOut = "Sign out"
+    override val languageSection = "Language · Lugha"
+    override val languageDesc = "Switch instantly between English and Kiswahili."
+    override val appearanceSection = "Appearance"
+    override val themeSystem = "System"
+    override val themeLight = "Light"
+    override val themeDark = "Dark"
+    override val profileSection = "Student Profile"
+    override val displayNameLabel = "Display name"
+    override val institutionLabel = "School / University"
+    override val remindersSection = "Reminders & Notifications"
+    override val deviceAlertsLabel = "Device reminder alerts"
+    override val permissionGranted = "Notifications allowed"
+    override val permissionNeeded = "Permission needed on Android 13+"
+    override val allowNotifications = "Allow Notifications"
+    override val defaultLeadTimeLabel = "Default class reminder lead time"
+    override val testAlertButton = "Test Alert"
+    override val saveSettingsButton = "Save Settings"
+    override val toolsDataSection = "Study Tools & Schedule Data"
+    override val shareScheduleDesc = "Export a clean text summary of your classes, tasks, and exams."
+    override val loadSampleTitle = "Add Sample Schedule"
+    override val loadSampleDesc = "Insert example classes, assignments, and exams to explore the app."
+    override val clearCompletedTitle = "Clear Completed Tasks"
+    override val clearCompletedDesc = "Remove all finished assignments from your task list."
+    override val openFocusTimerTitle = "Study Focus Timer"
+    override val openFocusTimerDesc = "Launch a Pomodoro study session with breaks."
+    override val modeLocalBadge = "LOCAL"
+    override val modeCloudBadge = "SYNCED"
+    override val alertsSubtitle = "Overdue deadlines, today's classes, and approaching exams."
+    override val noAlertsTitle = "No urgent alerts"
+    override val noAlertsDesc = "Everything looks calm right now. You'll see overdue tasks and upcoming exams here."
+    override val overdueAssignmentsHeader = "Overdue Assignments"
+    override val upcomingClassesHeader = "Today's Remaining Classes"
+    override val approachingExamsHeader = "Exams Within 7 Days"
+    override val focusSubtitle = "Stay deeply focused on your coursework with timed breaks."
+    override val focusPresetQuick = "15 / 3"
+    override val focusPresetPomodoro = "25 / 5"
+    override val focusPresetDeep = "50 / 10"
+    override val focusPhaseStudy = "STUDY FOCUS"
+    override val focusPhaseBreak = "SHORT BREAK"
+    override val focusStart = "Start"
+    override val focusPause = "Pause"
+    override val focusReset = "Reset"
+    override val focusLabelPlaceholder = "What are you studying? (e.g., CSC 301 revision)"
+    override val focusCompleteMsg = "Session complete! Great work."
+    override val deleteClassTitle = "Delete class?"
+    override val deleteTaskTitle = "Delete assignment?"
+    override val deleteExamTitle = "Delete exam?"
+    override val clearCompletedDialogTitle = "Clear completed tasks?"
+    override val clearCompletedDialogMsg: (Int) -> String = { "Remove $it completed assignment(s) from your list?" }
+    override val confirmDeleteMsg: (String) -> String = { "Remove \"$it\" and cancel its reminder?" }
+    override val enterCourseCodeErr = "Please enter a course code."
+    override val enterCourseTitleErr = "Please enter a course title."
+    override val endAfterStartErr = "End time must be after start time."
+    override val enterAssignmentTitleErr = "Please enter an assignment title."
+    override val enterExamSubjectErr = "Please enter the exam subject."
+    override val enterNameErr = "Please enter your name."
+    override val testSentMsg = "Test notification sent"
+    override val grantNotifErr = "Please grant notification permission in system settings."
+    override val prefsSavedMsg = "Preferences saved"
+    override val sampleAddedMsg = "Sample student schedule added"
+    override val clearedCompletedMsg: (Int) -> String = { "Removed $it completed task(s)" }
+    override val syncedToCloudMsg: (Int) -> String = { "Synced $it item(s) to Google Cloud" }
+    override val reminderEnabledMsg = "Reminder enabled"
+    override val reminderMutedMsg = "Reminder muted"
+    override val noCalendarAppMsg = "No calendar app available on this device."
+    override val localModeShort = "Local Mode"
+    override val cloudModeShort = "Google Synced"
+    override val priorityLabelOf: (AssignmentPriority) -> String = {
         when (it) {
             AssignmentPriority.HIGH -> "High"
             AssignmentPriority.MEDIUM -> "Medium"
             AssignmentPriority.LOW -> "Low"
         }
-    },
-    statusLabelOf = {
+    }
+    override val statusLabelOf: (AssignmentStatus) -> String = {
         when (it) {
             AssignmentStatus.PENDING -> "Pending"
             AssignmentStatus.IN_PROGRESS -> "In Progress"
             AssignmentStatus.COMPLETED -> "Completed"
         }
-    },
-    examTypeLabelOf = {
+    }
+    override val examTypeLabelOf: (ExamType) -> String = {
         when (it) {
             ExamType.MIDTERM -> "Midterm"
             ExamType.FINAL -> "Final"
@@ -534,268 +556,293 @@ val EnglishStrings = AppStrings(
             ExamType.LAB -> "Lab Exam"
             ExamType.ORAL -> "Oral"
         }
-    },
-    atTime = "At time",
-    minBefore = { "${it}m before" },
-    oneHrBefore = "1 hr before",
-    hrsBefore = { "$it hrs before" },
-    oneDayBefore = "1 day before",
-    daysBefore = { "$it days before" },
-    wkBefore = { "$it wk before" },
-    dayLeft = "day left",
-    daysLeft = "days left",
-    hrLeft = "hr left",
-    hrsLeft = "hrs left",
-    minLeft = "min left",
-    liveWord = "live",
-    overdueByMin = { "Overdue by ${it}m" },
-    overdueByHr = { "Overdue by ${it}h" },
-    overdueByOneDay = "Overdue by 1 day",
-    overdueByDays = { "Overdue by $it days" },
-    dueInMin = { "Due in ${it}m" },
-    inHrs = { "In ${it}h" },
-    tomorrowAt = { "Tomorrow · $it" },
-    todayAt = { "Today · $it" },
-    inDays = { "In $it days" },
-)
+    }
+    override val atTime = "At time"
+    override val minBefore: (Long) -> String = { "${it}m before" }
+    override val oneHrBefore = "1 hr before"
+    override val hrsBefore: (Long) -> String = { "$it hrs before" }
+    override val oneDayBefore = "1 day before"
+    override val daysBefore: (Long) -> String = { "$it days before" }
+    override val wkBefore: (Long) -> String = { "$it wk before" }
+    override val dayLeft = "day left"
+    override val daysLeft = "days left"
+    override val hrLeft = "hr left"
+    override val hrsLeft = "hrs left"
+    override val minLeft = "min left"
+    override val liveWord = "live"
+    override val overdueByMin: (Long) -> String = { "Overdue by ${it}m" }
+    override val overdueByHr: (Long) -> String = { "Overdue by ${it}h" }
+    override val overdueByOneDay = "Overdue by 1 day"
+    override val overdueByDays: (Long) -> String = { "Overdue by $it days" }
+    override val dueInMin: (Long) -> String = { "Due in ${it}m" }
+    override val inHrs: (Long) -> String = { "In ${it}h" }
+    override val tomorrowAt: (String) -> String = { "Tomorrow · $it" }
+    override val todayAt: (String) -> String = { "Today · $it" }
+    override val inDays: (Long) -> String = { "In $it days" }
+    override val notifChannelName = "Academic Reminders"
+    override val notifChannelDesc = "Notifications for upcoming classes, assignment deadlines, and exam schedules."
+    override val notifDefaultTitle = "Academic Reminder"
+    override val notifDefaultMessage = "You have an upcoming academic activity."
+    override val notifDefaultCategory = "Reminder"
+    override val notifClassCategory = "Class Reminder"
+    override val notifClassMessage: (String, String) -> String = { startTime, room ->
+        if (room.isNotBlank()) "Starts at $startTime · $room" else "Starts at $startTime"
+    }
+    override val notifTaskTitle: (String) -> String = { "Deadline: $it" }
+    override val notifTaskMessage: (String, String) -> String = { course, due ->
+        if (course.isNotBlank()) "$course · Due $due" else "Due $due"
+    }
+    override val notifTaskCategory = "Assignment"
+    override val notifExamTitle: (String) -> String = { "Exam: $it" }
+    override val notifTestTitle = "Student Reminder is active"
+    override val notifTestMessage = "You'll receive timely alerts for classes, assignments, and exams."
+    override val notifTestCategory = "Test Alert"
+    override val calendarInstructorPrefix = "Instructor"
+    override val calendarSeatPrefix = "Seat"
+    override val removedItemMsg: (String) -> String = { "Removed $it" }
+    override val loadErrorMsg = "Unable to load your data right now."
+    override val saveErrorMsg = "Couldn't save changes. Please try again."
+    override val updateErrorMsg = "Couldn't update item. Please try again."
+    override val deleteErrorMsg = "Couldn't delete item. Please try again."
+}
 
-val SwahiliStrings = AppStrings(
-    language = AppLanguage.SWAHILI,
-    appName = "Student Reminder",
-    tabToday = "Leo",
-    tabTimetable = "Ratiba",
-    tabTasks = "Kazi",
-    tabExams = "Mitihani",
-    tabSettings = "Mipangilio",
-    addItem = "Ongeza",
-    addClass = "Ongeza Kipindi",
-    addTask = "Ongeza Kazi",
-    addExam = "Ongeza Mtihani",
-    cancel = "Ghairi",
-    save = "Hifadhi",
-    update = "Sasisha",
-    delete = "Futa",
-    edit = "Hariri",
-    ok = "Sawa",
-    muted = "Imezimwa",
-    searchPlaceholder = "Tafuta kwa jina au msimbo wa kozi",
-    clearSearch = "Futa utafutaji",
-    alertsTitle = "Taarifa",
-    focusTimerTitle = "Kipima Muda",
-    loadingSchedule = "Inapakia ratiba yako…",
-    loadingTimetable = "Inapakia ratiba ya vipindi…",
-    loadingAssignments = "Inapakia kazi za masomo…",
-    loadingExams = "Inapakia ratiba ya mitihani…",
-    goodMorning = "Habari za asubuhi",
-    goodAfternoon = "Habari za mchana",
-    goodEvening = "Habari za jioni",
-    defaultStudentName = "Mwanafunzi",
-    dayShortLabels = listOf(1 to "Jtt", 2 to "Jnn", 3 to "Jtn", 4 to "Alh", 5 to "Ijm", 6 to "Jms", 7 to "Jpl"),
-    dayFullNames = mapOf(
+object SwahiliStrings : AppStrings {
+    override val language = AppLanguage.SWAHILI
+    override val appName = "Student Reminder"
+    override val tabToday = "Leo"
+    override val tabTimetable = "Ratiba"
+    override val tabTasks = "Kazi"
+    override val tabExams = "Mitihani"
+    override val tabSettings = "Mipangilio"
+    override val addItem = "Ongeza"
+    override val addClass = "Ongeza Kipindi"
+    override val addTask = "Ongeza Kazi"
+    override val addExam = "Ongeza Mtihani"
+    override val cancel = "Ghairi"
+    override val save = "Hifadhi"
+    override val update = "Sasisha"
+    override val delete = "Futa"
+    override val edit = "Hariri"
+    override val ok = "Sawa"
+    override val muted = "Imezimwa"
+    override val searchPlaceholder = "Tafuta kwa jina au msimbo wa kozi"
+    override val clearSearch = "Futa utafutaji"
+    override val alertsTitle = "Taarifa"
+    override val focusTimerTitle = "Kipima Muda"
+    override val loadingSchedule = "Inapakia ratiba yako…"
+    override val loadingTimetable = "Inapakia ratiba ya vipindi…"
+    override val loadingAssignments = "Inapakia kazi za masomo…"
+    override val loadingExams = "Inapakia ratiba ya mitihani…"
+    override val goodMorning = "Habari za asubuhi"
+    override val goodAfternoon = "Habari za mchana"
+    override val goodEvening = "Habari za jioni"
+    override val defaultStudentName = "Mwanafunzi"
+    override val dayShortLabels = listOf(1 to "Jtt", 2 to "Jnn", 3 to "Jtn", 4 to "Alh", 5 to "Ijm", 6 to "Jms", 7 to "Jpl")
+    override val dayFullNames = mapOf(
         1 to "Jumatatu", 2 to "Jumanne", 3 to "Jumatano", 4 to "Alhamisi",
         5 to "Ijumaa", 6 to "Jumamosi", 7 to "Jumapili",
-    ),
-    classesToday = "Vipindi vya Leo",
-    pendingTasks = "Kazi Zinazosubiri",
-    overdueWord = "Zimechelewa",
-    nextExam = "Mtihani Ujao",
-    inSessionNow = "KINAENDELEA SASA",
-    upNextToday = "KINACHOFUATA LEO",
-    nextDeadline = "MWISHO UJAO",
-    getStarted = "ANZA SASA",
-    buildSemesterTitle = "Jenga mpango wa muhula wako",
-    buildSemesterSubtitle = "Gusa hapa kuongeza kipindi, kazi, au mtihani wako wa kwanza ili upate vikumbusho kwa wakati.",
-    todaysTimetable = "Ratiba ya Leo",
-    fullWeek = "Wiki nzima",
-    urgentDeadlines = "Kazi za Haraka",
-    allTasks = "Kazi zote",
-    upcomingExams = "Mitihani Ijayo",
-    viewAll = "Ona yote",
-    noClassesTodayTitle = "Hakuna vipindi leo",
-    noClassesTodayDesc = "Tumia muda huu kujisomea au ongeza vipindi vyako vya kila wiki.",
-    allCaughtUpTitle = "Umekamilisha kazi zote",
-    allCaughtUpDesc = "Ongeza kazi za masomo na tarehe za mwisho ili upate ukumbusho mapema.",
-    noExamsTitle = "Hakuna mitihani kwenye kalenda",
-    noExamsDesc = "Weka mitihani ya kati, ya mwisho, na ya maabara kufuatilia muda na kumbi.",
-    statusNow = "Sasa",
-    statusDone = "Imepita",
-    statusUpNext = "Kijacho",
-    addToCalendar = "Weka Kalendani",
-    shareSchedule = "Shiriki Ratiba",
-    timetableTitle = "Ratiba ya Vipindi",
-    dayView = "Siku",
-    weekView = "Wiki",
-    todayTag = "LEO",
-    freeDay = "Huru",
-    noClassesFreeDesc = "Hakuna vipindi bado. Ongeza kipindi pamoja na muda, chumba, na kikumbusho.",
-    weeklyHoursLabel = { "$it / wiki" },
-    recurringCount = { if (it == 1) "Kipindi 1 cha wiki" else "Vipindi $it vya wiki" },
-    classesCount = { if (it == 1) "Kipindi 1" else "Vipindi $it" },
-    overlapWarning = "Muda huu unaingiliana na kipindi kingine siku hiyohiyo.",
-    assignmentsTitle = "Kazi za Masomo",
-    filterAll = "Zote",
-    filterPending = "Zinasubiri",
-    filterInProgress = "Zinaendelea",
-    filterOverdue = "Zimechelewa",
-    filterDone = "Kamili",
-    sortDueDate = "Tarehe",
-    sortPriority = "Kipaumbele",
-    sortCourse = "Kozi",
-    completedProgress = { done, total -> "$done kati ya $total zimekamilika" },
-    noAssignmentsYet = "Hakuna kazi bado",
-    noMatchingAssignments = "Hakuna kazi zinazolingana",
-    noAssignmentsDesc = "Fuatilia insha, maabara, na mazoezi yenye vipaumbele na vikumbusho vya mwisho.",
-    noMatchingDesc = "Jaribu kufuta utafutaji au kubadilisha kichujio hapo juu.",
-    completedPrefix = "Imekamilika",
-    dueWord = "Mwisho",
-    markComplete = "Weka imekamilika",
-    markIncomplete = "Rudisha haijakamilika",
-    examScheduleTitle = "Ratiba ya Mitihani",
-    examSubtitle = "Muda uliobaki, kumbi, na namba ya kiti",
-    upcoming = "Ijayo",
-    past = "Iliyopita",
-    noPastExams = "Hakuna mitihani iliyopita",
-    noUpcomingExams = "Hakuna mitihani ijayo",
-    noPastExamsDesc = "Mitihani iliyopita huonekana hapa baada ya muda wake kumalizika.",
-    noUpcomingExamsDesc = "Ongeza mitihani yako kufuatilia tarehe, ukumbi, na namba ya kiti.",
-    scheduleExam = "Panga mtihani",
-    nextBadgePrefix = "UJAO",
-    quickAddTitle = "Ongeza kwenye mpangilio",
-    quickAddSubtitle = "Kaa mbele kwa ratiba iliyopangwa na vikumbusho otomatiki.",
-    quickAddClassTitle = "Kipindi cha Darasa",
-    quickAddClassDesc = "Ongeza mhadhara, maabara, au semina ya kila wiki",
-    quickAddTaskTitle = "Kazi ya Masomo",
-    quickAddTaskDesc = "Fuatilia tarehe ya mwisho, kipaumbele, na maendeleo",
-    quickAddExamTitle = "Mtihani",
-    quickAddExamDesc = "Panga mitihani ya kati, ya mwisho, na majaribio",
-    addClassTitle = "Ongeza Kipindi",
-    editClassTitle = "Hariri Kipindi",
-    courseCodeLabel = "Msimbo *",
-    courseTitleLabel = "Jina la kozi *",
-    dayOfWeekLabel = "Siku ya wiki",
-    startTimeLabel = "Kuanza",
-    endTimeLabel = "Kumaliza",
-    roomLabel = "Chumba / Ukumbi",
-    instructorLabel = "Mwalimu",
-    colorAccentLabel = "Rangi ya utambulisho",
-    classReminderLabel = "Kikumbusho cha kipindi",
-    notesOptionalLabel = "Maelezo (si lazima)",
-    saveClassBtn = "Hifadhi Kipindi",
-    updateClassBtn = "Sasisha Kipindi",
-    addAssignmentTitle = "Ongeza Kazi",
-    editAssignmentTitle = "Hariri Kazi",
-    assignmentTitleLabel = "Jina la kazi *",
-    dueDateTimeLabel = "Tarehe na saa ya mwisho",
-    priorityLabel = "Kipaumbele",
-    statusLabel = "Hali ya maendeleo",
-    detailsLabel = "Maelekezo na maelezo",
-    deadlineReminderLabel = "Kikumbusho cha mwisho",
-    saveAssignmentBtn = "Hifadhi Kazi",
-    updateAssignmentBtn = "Sasisha Kazi",
-    scheduleExamTitle = "Panga Mtihani",
-    editExamTitle = "Hariri Mtihani",
-    examSubjectLabel = "Somo / Jina la mtihani *",
-    seatRowLabel = "Kiti / Mstari",
-    venueLabel = "Ukumbi wa Mtihani",
-    examTypeLabel = "Aina ya mtihani",
-    dateStartTimeLabel = "Tarehe na saa ya kuanza",
-    durationLabel = "Muda",
-    studyTopicsLabel = "Mada za kusoma na vifaa",
-    examReminderLabel = "Kikumbusho cha mtihani",
-    saveExamBtn = "Hifadhi Mtihani",
-    updateExamBtn = "Sasisha Mtihani",
-    settingsTitle = "Mipangilio",
-    accountSyncSection = "Akaunti ya Google na Hifadhi",
-    signedOutBannerTitle = "Hifadhi na sawazisha ratiba yako",
-    signedOutBannerDesc = "Unatumia hali ya kifaa kwa sasa. Ingia na Google kuhifadhi vipindi, kazi, na mitihani yako mtandaoni kwenye vifaa vyote.",
-    signInWithGoogle = "Ingia na Google",
-    signingIn = "Inaingia…",
-    syncedWithGoogle = "Imesawazishwa na akaunti yako ya Google",
-    syncNowButton = "Sawazisha Data",
-    localItemsWaiting = { if (it == 1) "Kipengee 1 kipo tayari kusawazishwa" else "Vipengee $it vipo tayari kusawazishwa" },
-    signOut = "Toka",
-    languageSection = "Lugha · Language",
-    languageDesc = "Badilisha mara moja kati ya Kiswahili na Kiingereza.",
-    appearanceSection = "Muonekano",
-    themeSystem = "Mfumo",
-    themeLight = "Mwangaza",
-    themeDark = "Giza",
-    profileSection = "Wasifu wa Mwanafunzi",
-    displayNameLabel = "Jina lako",
-    institutionLabel = "Shule / Chuo Kikuu",
-    remindersSection = "Vikumbusho na Arifa",
-    deviceAlertsLabel = "Arifa za kikumbusho",
-    permissionGranted = "Arifa zimeruhusiwa",
-    permissionNeeded = "Ruhusa inahitajika kwenye Android 13+",
-    allowNotifications = "Ruhusu Arifa",
-    defaultLeadTimeLabel = "Muda wa kawaida wa kikumbusho",
-    testAlertButton = "Jaribu Arifa",
-    saveSettingsButton = "Hifadhi Mipangilio",
-    toolsDataSection = "Zana za Masomo na Data",
-    shareScheduleDesc = "Tuma muhtasari wa ratiba, kazi, na mitihani yako.",
-    loadSampleTitle = "Ongeza Ratiba ya Mfano",
-    loadSampleDesc = "Weka vipindi, kazi, na mitihani ya mfano kujaribu programu.",
-    clearCompletedTitle = "Futa Kazi Zilizokamilika",
-    clearCompletedDesc = "Ondoa kazi zote zilizokwisha kwenye orodha yako.",
-    openFocusTimerTitle = "Kipima Muda cha Kusoma",
-    openFocusTimerDesc = "Anza kipindi cha umakini (Pomodoro) chenye mapumziko.",
-    modeLocalBadge = "KIFAA",
-    modeCloudBadge = "WINGU",
-    alertsSubtitle = "Kazi zilizochelewa, vipindi vya leo, na mitihani iliyo karibu.",
-    noAlertsTitle = "Hakuna taarifa za haraka",
-    noAlertsDesc = "Kila kitu kipo shwari. Kazi zilizochelewa na mitihani ijayo itaonekana hapa.",
-    overdueAssignmentsHeader = "Kazi Zilizochelewa",
-    upcomingClassesHeader = "Vipindi Vilivyobaki Leo",
-    approachingExamsHeader = "Mitihani Ndani ya Siku 7",
-    focusSubtitle = "Jisomee kwa umakini ukiwa na vipindi vifupi vya mapumziko.",
-    focusPresetQuick = "15 / 3",
-    focusPresetPomodoro = "25 / 5",
-    focusPresetDeep = "50 / 10",
-    focusPhaseStudy = "MUDA WA KUSOMA",
-    focusPhaseBreak = "MAPUMZIKO MAFUPI",
-    focusStart = "Anza",
-    focusPause = "Simama",
-    focusReset = "Anza Upya",
-    focusLabelPlaceholder = "Unasoma nini? (mfano, Marudio ya CSC 301)",
-    focusCompleteMsg = "Kipindi kimekamilika! Kazi nzuri.",
-    deleteClassTitle = "Futa kipindi?",
-    deleteTaskTitle = "Futa kazi?",
-    deleteExamTitle = "Futa mtihani?",
-    clearCompletedDialogTitle = "Futa kazi zilizokamilika?",
-    clearCompletedDialogMsg = { "Ondoa kazi $it zilizokamilika kwenye orodha yako?" },
-    confirmDeleteMsg = { "Ondoa \"$it\" na ghairi kikumbusho chake?" },
-    enterCourseCodeErr = "Tafadhali weka msimbo wa kozi.",
-    enterCourseTitleErr = "Tafadhali weka jina la kozi.",
-    endAfterStartErr = "Muda wa kumaliza lazima uwe baada ya muda wa kuanza.",
-    enterAssignmentTitleErr = "Tafadhali weka jina la kazi.",
-    enterExamSubjectErr = "Tafadhali weka jina la somo la mtihani.",
-    enterNameErr = "Tafadhali weka jina lako.",
-    testSentMsg = "Arifa ya majaribio imetumwa",
-    grantNotifErr = "Tafadhali ruhusu arifa kwenye mipangilio ya simu.",
-    prefsSavedMsg = "Mipangilio imehifadhiwa",
-    sampleAddedMsg = "Ratiba ya mfano imeongezwa",
-    clearedCompletedMsg = { "Kazi $it zilizokamilika zimeondolewa" },
-    syncedToCloudMsg = { "Vipengee $it vimesawazishwa na Google" },
-    reminderEnabledMsg = "Kikumbusho kimewashwa",
-    reminderMutedMsg = "Kikumbusho kimezimwa",
-    noCalendarAppMsg = "Hakuna programu ya kalenda kwenye kifaa hiki.",
-    localModeShort = "Hali ya Kifaa",
-    cloudModeShort = "Google Cloud",
-    priorityLabelOf = {
+    )
+    override val classesToday = "Vipindi vya Leo"
+    override val pendingTasks = "Kazi Zinazosubiri"
+    override val overdueWord = "Zimechelewa"
+    override val nextExam = "Mtihani Ujao"
+    override val inSessionNow = "KINAENDELEA SASA"
+    override val upNextToday = "KINACHOFUATA LEO"
+    override val nextDeadline = "MWISHO UJAO"
+    override val getStarted = "ANZA SASA"
+    override val buildSemesterTitle = "Jenga mpango wa muhula wako"
+    override val buildSemesterSubtitle = "Gusa hapa kuongeza kipindi, kazi, au mtihani wako wa kwanza ili upate vikumbusho kwa wakati."
+    override val todaysTimetable = "Ratiba ya Leo"
+    override val fullWeek = "Wiki nzima"
+    override val urgentDeadlines = "Kazi za Haraka"
+    override val allTasks = "Kazi zote"
+    override val upcomingExams = "Mitihani Ijayo"
+    override val viewAll = "Ona yote"
+    override val noClassesTodayTitle = "Hakuna vipindi leo"
+    override val noClassesTodayDesc = "Tumia muda huu kujisomea au ongeza vipindi vyako vya kila wiki."
+    override val allCaughtUpTitle = "Umekamilisha kazi zote"
+    override val allCaughtUpDesc = "Ongeza kazi za masomo na tarehe za mwisho ili upate ukumbusho mapema."
+    override val noExamsTitle = "Hakuna mitihani kwenye kalenda"
+    override val noExamsDesc = "Weka mitihani ya kati, ya mwisho, na ya maabara kufuatilia muda na kumbi."
+    override val statusNow = "Sasa"
+    override val statusDone = "Imepita"
+    override val statusUpNext = "Kijacho"
+    override val addToCalendar = "Weka Kalendani"
+    override val shareSchedule = "Shiriki Ratiba"
+    override val timetableTitle = "Ratiba ya Vipindi"
+    override val dayView = "Siku"
+    override val weekView = "Wiki"
+    override val todayTag = "LEO"
+    override val freeDay = "Huru"
+    override val noClassesFreeDesc = "Hakuna vipindi bado. Ongeza kipindi pamoja na muda, chumba, na kikumbusho."
+    override val weeklyHoursLabel: (String) -> String = { "$it / wiki" }
+    override val recurringCount: (Int) -> String = { if (it == 1) "Kipindi 1 cha wiki" else "Vipindi $it vya wiki" }
+    override val classesCount: (Int) -> String = { if (it == 1) "Kipindi 1" else "Vipindi $it" }
+    override val overlapWarning = "Muda huu unaingiliana na kipindi kingine siku hiyohiyo."
+    override val assignmentsTitle = "Kazi za Masomo"
+    override val filterAll = "Zote"
+    override val filterPending = "Zinasubiri"
+    override val filterInProgress = "Zinaendelea"
+    override val filterOverdue = "Zimechelewa"
+    override val filterDone = "Kamili"
+    override val sortDueDate = "Tarehe"
+    override val sortPriority = "Kipaumbele"
+    override val sortCourse = "Kozi"
+    override val completedProgress: (Int, Int) -> String = { done, total -> "$done kati ya $total zimekamilika" }
+    override val noAssignmentsYet = "Hakuna kazi bado"
+    override val noMatchingAssignments = "Hakuna kazi zinazolingana"
+    override val noAssignmentsDesc = "Fuatilia insha, maabara, na mazoezi yenye vipaumbele na vikumbusho vya mwisho."
+    override val noMatchingDesc = "Jaribu kufuta utafutaji au kubadilisha kichujio hapo juu."
+    override val completedPrefix = "Imekamilika"
+    override val dueWord = "Mwisho"
+    override val markComplete = "Weka imekamilika"
+    override val markIncomplete = "Rudisha haijakamilika"
+    override val examScheduleTitle = "Ratiba ya Mitihani"
+    override val examSubtitle = "Muda uliobaki, kumbi, na namba ya kiti"
+    override val upcoming = "Ijayo"
+    override val past = "Iliyopita"
+    override val noPastExams = "Hakuna mitihani iliyopita"
+    override val noUpcomingExams = "Hakuna mitihani ijayo"
+    override val noPastExamsDesc = "Mitihani iliyopita huonekana hapa baada ya muda wake kumalizika."
+    override val noUpcomingExamsDesc = "Ongeza mitihani yako kufuatilia tarehe, ukumbi, na namba ya kiti."
+    override val scheduleExam = "Panga mtihani"
+    override val nextBadgePrefix = "UJAO"
+    override val quickAddTitle = "Ongeza kwenye mpangilio"
+    override val quickAddSubtitle = "Kaa mbele kwa ratiba iliyopangwa na vikumbusho otomatiki."
+    override val quickAddClassTitle = "Kipindi cha Darasa"
+    override val quickAddClassDesc = "Ongeza mhadhara, maabara, au semina ya kila wiki"
+    override val quickAddTaskTitle = "Kazi ya Masomo"
+    override val quickAddTaskDesc = "Fuatilia tarehe ya mwisho, kipaumbele, na maendeleo"
+    override val quickAddExamTitle = "Mtihani"
+    override val quickAddExamDesc = "Panga mitihani ya kati, ya mwisho, na majaribio"
+    override val addClassTitle = "Ongeza Kipindi"
+    override val editClassTitle = "Hariri Kipindi"
+    override val courseCodeLabel = "Msimbo *"
+    override val courseTitleLabel = "Jina la kozi *"
+    override val dayOfWeekLabel = "Siku ya wiki"
+    override val startTimeLabel = "Kuanza"
+    override val endTimeLabel = "Kumaliza"
+    override val roomLabel = "Chumba / Ukumbi"
+    override val instructorLabel = "Mwalimu"
+    override val colorAccentLabel = "Rangi ya utambulisho"
+    override val classReminderLabel = "Kikumbusho cha kipindi"
+    override val notesOptionalLabel = "Maelezo (si lazima)"
+    override val saveClassBtn = "Hifadhi Kipindi"
+    override val updateClassBtn = "Sasisha Kipindi"
+    override val addAssignmentTitle = "Ongeza Kazi"
+    override val editAssignmentTitle = "Hariri Kazi"
+    override val assignmentTitleLabel = "Jina la kazi *"
+    override val dueDateTimeLabel = "Tarehe na saa ya mwisho"
+    override val priorityLabel = "Kipaumbele"
+    override val statusLabel = "Hali ya maendeleo"
+    override val detailsLabel = "Maelekezo na maelezo"
+    override val deadlineReminderLabel = "Kikumbusho cha mwisho"
+    override val saveAssignmentBtn = "Hifadhi Kazi"
+    override val updateAssignmentBtn = "Sasisha Kazi"
+    override val scheduleExamTitle = "Panga Mtihani"
+    override val editExamTitle = "Hariri Mtihani"
+    override val examSubjectLabel = "Somo / Jina la mtihani *"
+    override val seatRowLabel = "Kiti / Mstari"
+    override val venueLabel = "Ukumbi wa Mtihani"
+    override val examTypeLabel = "Aina ya mtihani"
+    override val dateStartTimeLabel = "Tarehe na saa ya kuanza"
+    override val durationLabel = "Muda"
+    override val studyTopicsLabel = "Mada za kusoma na vifaa"
+    override val examReminderLabel = "Kikumbusho cha mtihani"
+    override val saveExamBtn = "Hifadhi Mtihani"
+    override val updateExamBtn = "Sasisha Mtihani"
+    override val settingsTitle = "Mipangilio"
+    override val accountSyncSection = "Akaunti ya Google na Hifadhi"
+    override val signedOutBannerTitle = "Hifadhi na sawazisha ratiba yako"
+    override val signedOutBannerDesc = "Unatumia hali ya kifaa kwa sasa. Ingia na Google kuhifadhi vipindi, kazi, na mitihani yako mtandaoni kwenye vifaa vyote."
+    override val signInWithGoogle = "Ingia na Google"
+    override val signingIn = "Inaingia…"
+    override val syncedWithGoogle = "Imesawazishwa na akaunti yako ya Google"
+    override val syncNowButton = "Sawazisha Data"
+    override val localItemsWaiting: (Int) -> String = { if (it == 1) "Kipengee 1 kipo tayari kusawazishwa" else "Vipengee $it vipo tayari kusawazishwa" }
+    override val signOut = "Toka"
+    override val languageSection = "Lugha · Language"
+    override val languageDesc = "Badilisha mara moja kati ya Kiswahili na Kiingereza."
+    override val appearanceSection = "Muonekano"
+    override val themeSystem = "Mfumo"
+    override val themeLight = "Mwangaza"
+    override val themeDark = "Giza"
+    override val profileSection = "Wasifu wa Mwanafunzi"
+    override val displayNameLabel = "Jina lako"
+    override val institutionLabel = "Shule / Chuo Kikuu"
+    override val remindersSection = "Vikumbusho na Arifa"
+    override val deviceAlertsLabel = "Arifa za kikumbusho"
+    override val permissionGranted = "Arifa zimeruhusiwa"
+    override val permissionNeeded = "Ruhusa inahitajika kwenye Android 13+"
+    override val allowNotifications = "Ruhusu Arifa"
+    override val defaultLeadTimeLabel = "Muda wa kawaida wa kikumbusho"
+    override val testAlertButton = "Jaribu Arifa"
+    override val saveSettingsButton = "Hifadhi Mipangilio"
+    override val toolsDataSection = "Zana za Masomo na Data"
+    override val shareScheduleDesc = "Tuma muhtasari wa ratiba, kazi, na mitihani yako."
+    override val loadSampleTitle = "Ongeza Ratiba ya Mfano"
+    override val loadSampleDesc = "Weka vipindi, kazi, na mitihani ya mfano kujaribu programu."
+    override val clearCompletedTitle = "Futa Kazi Zilizokamilika"
+    override val clearCompletedDesc = "Ondoa kazi zote zilizokwisha kwenye orodha yako."
+    override val openFocusTimerTitle = "Kipima Muda cha Kusoma"
+    override val openFocusTimerDesc = "Anza kipindi cha umakini (Pomodoro) chenye mapumziko."
+    override val modeLocalBadge = "KIFAA"
+    override val modeCloudBadge = "WINGU"
+    override val alertsSubtitle = "Kazi zilizochelewa, vipindi vya leo, na mitihani iliyo karibu."
+    override val noAlertsTitle = "Hakuna taarifa za haraka"
+    override val noAlertsDesc = "Kila kitu kipo shwari. Kazi zilizochelewa na mitihani ijayo itaonekana hapa."
+    override val overdueAssignmentsHeader = "Kazi Zilizochelewa"
+    override val upcomingClassesHeader = "Vipindi Vilivyobaki Leo"
+    override val approachingExamsHeader = "Mitihani Ndani ya Siku 7"
+    override val focusSubtitle = "Jisomee kwa umakini ukiwa na vipindi vifupi vya mapumziko."
+    override val focusPresetQuick = "15 / 3"
+    override val focusPresetPomodoro = "25 / 5"
+    override val focusPresetDeep = "50 / 10"
+    override val focusPhaseStudy = "MUDA WA KUSOMA"
+    override val focusPhaseBreak = "MAPUMZIKO MAFUPI"
+    override val focusStart = "Anza"
+    override val focusPause = "Simama"
+    override val focusReset = "Anza Upya"
+    override val focusLabelPlaceholder = "Unasoma nini? (mfano, Marudio ya CSC 301)"
+    override val focusCompleteMsg = "Kipindi kimekamilika! Kazi nzuri."
+    override val deleteClassTitle = "Futa kipindi?"
+    override val deleteTaskTitle = "Futa kazi?"
+    override val deleteExamTitle = "Futa mtihani?"
+    override val clearCompletedDialogTitle = "Futa kazi zilizokamilika?"
+    override val clearCompletedDialogMsg: (Int) -> String = { "Ondoa kazi $it zilizokamilika kwenye orodha yako?" }
+    override val confirmDeleteMsg: (String) -> String = { "Ondoa \"$it\" na ghairi kikumbusho chake?" }
+    override val enterCourseCodeErr = "Tafadhali weka msimbo wa kozi."
+    override val enterCourseTitleErr = "Tafadhali weka jina la kozi."
+    override val endAfterStartErr = "Muda wa kumaliza lazima uwe baada ya muda wa kuanza."
+    override val enterAssignmentTitleErr = "Tafadhali weka jina la kazi."
+    override val enterExamSubjectErr = "Tafadhali weka jina la somo la mtihani."
+    override val enterNameErr = "Tafadhali weka jina lako."
+    override val testSentMsg = "Arifa ya majaribio imetumwa"
+    override val grantNotifErr = "Tafadhali ruhusu arifa kwenye mipangilio ya simu."
+    override val prefsSavedMsg = "Mipangilio imehifadhiwa"
+    override val sampleAddedMsg = "Ratiba ya mfano imeongezwa"
+    override val clearedCompletedMsg: (Int) -> String = { "Kazi $it zilizokamilika zimeondolewa" }
+    override val syncedToCloudMsg: (Int) -> String = { "Vipengee $it vimesawazishwa na Google" }
+    override val reminderEnabledMsg = "Kikumbusho kimewashwa"
+    override val reminderMutedMsg = "Kikumbusho kimezimwa"
+    override val noCalendarAppMsg = "Hakuna programu ya kalenda kwenye kifaa hiki."
+    override val localModeShort = "Hali ya Kifaa"
+    override val cloudModeShort = "Google Cloud"
+    override val priorityLabelOf: (AssignmentPriority) -> String = {
         when (it) {
             AssignmentPriority.HIGH -> "Juu"
             AssignmentPriority.MEDIUM -> "Kati"
             AssignmentPriority.LOW -> "Chini"
         }
-    },
-    statusLabelOf = {
+    }
+    override val statusLabelOf: (AssignmentStatus) -> String = {
         when (it) {
             AssignmentStatus.PENDING -> "Inasubiri"
             AssignmentStatus.IN_PROGRESS -> "Inaendelea"
             AssignmentStatus.COMPLETED -> "Kamili"
         }
-    },
-    examTypeLabelOf = {
+    }
+    override val examTypeLabelOf: (ExamType) -> String = {
         when (it) {
             ExamType.MIDTERM -> "Kati ya Muhula"
             ExamType.FINAL -> "Mtihani wa Mwisho"
@@ -803,34 +850,59 @@ val SwahiliStrings = AppStrings(
             ExamType.LAB -> "Maabara"
             ExamType.ORAL -> "Mdomo"
         }
-    },
-    atTime = "Wakati huo",
-    minBefore = { "Dak $it kabla" },
-    oneHrBefore = "Saa 1 kabla",
-    hrsBefore = { "Saa $it kabla" },
-    oneDayBefore = "Siku 1 kabla",
-    daysBefore = { "Siku $it kabla" },
-    wkBefore = { "Wiki $it kabla" },
-    dayLeft = "siku",
-    daysLeft = "siku",
-    hrLeft = "saa",
-    hrsLeft = "saa",
-    minLeft = "dak",
-    liveWord = "sasa",
-    overdueByMin = { "Imechelewa dak $it" },
-    overdueByHr = { "Imechelewa saa $it" },
-    overdueByOneDay = "Imechelewa siku 1",
-    overdueByDays = { "Imechelewa siku $it" },
-    dueInMin = { "Imebaki dak $it" },
-    inHrs = { "Baada ya saa $it" },
-    tomorrowAt = { "Kesho · $it" },
-    todayAt = { "Leo · $it" },
-    inDays = { "Baada ya siku $it" },
-)
+    }
+    override val atTime = "Wakati huo"
+    override val minBefore: (Long) -> String = { "Dak $it kabla" }
+    override val oneHrBefore = "Saa 1 kabla"
+    override val hrsBefore: (Long) -> String = { "Saa $it kabla" }
+    override val oneDayBefore = "Siku 1 kabla"
+    override val daysBefore: (Long) -> String = { "Siku $it kabla" }
+    override val wkBefore: (Long) -> String = { "Wiki $it kabla" }
+    override val dayLeft = "siku"
+    override val daysLeft = "siku"
+    override val hrLeft = "saa"
+    override val hrsLeft = "saa"
+    override val minLeft = "dak"
+    override val liveWord = "sasa"
+    override val overdueByMin: (Long) -> String = { "Imechelewa dak $it" }
+    override val overdueByHr: (Long) -> String = { "Imechelewa saa $it" }
+    override val overdueByOneDay = "Imechelewa siku 1"
+    override val overdueByDays: (Long) -> String = { "Imechelewa siku $it" }
+    override val dueInMin: (Long) -> String = { "Imebaki dak $it" }
+    override val inHrs: (Long) -> String = { "Baada ya saa $it" }
+    override val tomorrowAt: (String) -> String = { "Kesho · $it" }
+    override val todayAt: (String) -> String = { "Leo · $it" }
+    override val inDays: (Long) -> String = { "Baada ya siku $it" }
+    override val notifChannelName = "Vikumbusho vya Masomo"
+    override val notifChannelDesc = "Arifa za vipindi vijavyo, tarehe za mwisho za kazi, na ratiba za mitihani."
+    override val notifDefaultTitle = "Kikumbusho cha Masomo"
+    override val notifDefaultMessage = "Una shughuli ya masomo inayokaribia."
+    override val notifDefaultCategory = "Kikumbusho"
+    override val notifClassCategory = "Kikumbusho cha Kipindi"
+    override val notifClassMessage: (String, String) -> String = { startTime, room ->
+        if (room.isNotBlank()) "Kinaanza saa $startTime · $room" else "Kinaanza saa $startTime"
+    }
+    override val notifTaskTitle: (String) -> String = { "Mwisho: $it" }
+    override val notifTaskMessage: (String, String) -> String = { course, due ->
+        if (course.isNotBlank()) "$course · Mwisho $due" else "Mwisho $due"
+    }
+    override val notifTaskCategory = "Kazi"
+    override val notifExamTitle: (String) -> String = { "Mtihani: $it" }
+    override val notifTestTitle = "Student Reminder inafanya kazi"
+    override val notifTestMessage = "Utapokea arifa kwa wakati kwa vipindi, kazi, na mitihani."
+    override val notifTestCategory = "Arifa ya Majaribio"
+    override val calendarInstructorPrefix = "Mwalimu"
+    override val calendarSeatPrefix = "Kiti"
+    override val removedItemMsg: (String) -> String = { "$it imeondolewa" }
+    override val loadErrorMsg = "Imeshindwa kupakia data yako kwa sasa."
+    override val saveErrorMsg = "Imeshindwa kuhifadhi mabadiliko. Jaribu tena."
+    override val updateErrorMsg = "Imeshindwa kusasisha kipengee. Jaribu tena."
+    override val deleteErrorMsg = "Imeshindwa kufuta kipengee. Jaribu tena."
+}
 
 fun stringsFor(language: AppLanguage): AppStrings = when (language) {
     AppLanguage.ENGLISH -> EnglishStrings
     AppLanguage.SWAHILI -> SwahiliStrings
 }
 
-val LocalAppStrings = staticCompositionLocalOf { EnglishStrings }
+val LocalAppStrings = staticCompositionLocalOf<AppStrings> { EnglishStrings }

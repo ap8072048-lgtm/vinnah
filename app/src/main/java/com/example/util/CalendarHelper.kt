@@ -9,7 +9,11 @@ import com.example.data.ClassSession
 import com.example.data.Exam
 
 object CalendarHelper {
-    fun exportClassToCalendar(context: Context, session: ClassSession): Boolean {
+    fun exportClassToCalendar(
+        context: Context,
+        session: ClassSession,
+        strings: AppStrings = EnglishStrings,
+    ): Boolean {
         val startMillis = DateTimeUtils.nextClassOccurrenceMillis(
             dayOfWeekIso = session.dayOfWeek.toInt(),
             startMinutes = session.startMinutes.toInt(),
@@ -22,7 +26,7 @@ object CalendarHelper {
             putExtra(
                 CalendarContract.Events.DESCRIPTION,
                 listOfNotNull(
-                    session.instructor.takeIf { it.isNotBlank() }?.let { "Instructor: $it" },
+                    session.instructor.takeIf { it.isNotBlank() }?.let { "${strings.calendarInstructorPrefix}: $it" },
                     session.notes.takeIf { it.isNotBlank() },
                 ).joinToString("\n"),
             )
@@ -33,30 +37,44 @@ object CalendarHelper {
         return launchSafe(context, intent)
     }
 
-    fun exportAssignmentToCalendar(context: Context, assignment: Assignment): Boolean {
+    fun exportAssignmentToCalendar(
+        context: Context,
+        assignment: Assignment,
+        strings: AppStrings = EnglishStrings,
+    ): Boolean {
         val intent = Intent(Intent.ACTION_INSERT).apply {
             data = CalendarContract.Events.CONTENT_URI
             putExtra(
                 CalendarContract.Events.TITLE,
                 listOfNotNull(assignment.courseCode.ifBlank { null }, assignment.title).joinToString(" · "),
             )
-            putExtra(CalendarContract.Events.DESCRIPTION, assignment.description)
+            putExtra(
+                CalendarContract.Events.DESCRIPTION,
+                listOfNotNull(
+                    strings.priorityLabelOf(assignment.parsedPriority),
+                    assignment.description.takeIf { it.isNotBlank() },
+                ).joinToString("\n"),
+            )
             putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, assignment.dueDateMillis)
             putExtra(CalendarContract.EXTRA_EVENT_END_TIME, assignment.dueDateMillis + 3_600_000L)
         }
         return launchSafe(context, intent)
     }
 
-    fun exportExamToCalendar(context: Context, exam: Exam): Boolean {
+    fun exportExamToCalendar(
+        context: Context,
+        exam: Exam,
+        strings: AppStrings = EnglishStrings,
+    ): Boolean {
         val intent = Intent(Intent.ACTION_INSERT).apply {
             data = CalendarContract.Events.CONTENT_URI
-            putExtra(CalendarContract.Events.TITLE, "${exam.parsedType.label}: ${exam.subject}")
+            putExtra(CalendarContract.Events.TITLE, "${strings.examTypeLabelOf(exam.parsedType)}: ${exam.subject}")
             putExtra(CalendarContract.Events.EVENT_LOCATION, exam.venue)
             putExtra(
                 CalendarContract.Events.DESCRIPTION,
                 listOfNotNull(
                     exam.courseCode.takeIf { it.isNotBlank() },
-                    exam.seatInfo.takeIf { it.isNotBlank() }?.let { "Seat: $it" },
+                    exam.seatInfo.takeIf { it.isNotBlank() }?.let { "${strings.calendarSeatPrefix}: $it" },
                     exam.notes.takeIf { it.isNotBlank() },
                 ).joinToString("\n"),
             )

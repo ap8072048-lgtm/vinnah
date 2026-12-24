@@ -90,7 +90,7 @@ class StudentReminderViewModel(
                 if (firestoreError == null && error is CancellationException) throw error
                 val rootError = firestoreError ?: error
                 Log.w(TAG, "Error observing $label", rootError)
-                emit(UiState.Error(rootError.localizedMessage ?: "Unable to load $label right now."))
+                emit(UiState.Error(rootError.localizedMessage ?: currentStrings().loadErrorMsg))
             }
 
     val profileState: StateFlow<UiState<UserProfile?>> = _currentUser
@@ -156,16 +156,18 @@ class StudentReminderViewModel(
         auth.currentUser?.let { existing -> onUserSignedIn(existing) }
 
         // Keep device AlarmManager reminders synced in both Local and Cloud modes
+        // and immediately re-label scheduled notifications when language switches
         viewModelScope.launch {
             combine(
                 profileState,
                 classesState,
                 assignmentsState,
                 examsState,
-            ) { profile, classes, assignments, exams ->
+                language,
+            ) { profile, classes, assignments, exams, lang ->
                 if (classes is UiState.Success && assignments is UiState.Success && exams is UiState.Success) {
                     val globalEnabled = (profile as? UiState.Success)?.data?.notificationsEnabled ?: true
-                    SyncPayload(classes.data, assignments.data, exams.data, globalEnabled)
+                    SyncPayload(classes.data, assignments.data, exams.data, globalEnabled, stringsFor(lang))
                 } else {
                     null
                 }
@@ -176,6 +178,7 @@ class StudentReminderViewModel(
                         assignments = payload.assignments,
                         exams = payload.exams,
                         globalEnabled = payload.globalEnabled,
+                        strings = payload.strings,
                     )
                 }
             }
@@ -293,7 +296,7 @@ class StudentReminderViewModel(
                     onComplete()
                 },
                 onFailure = { err ->
-                    _events.tryEmit(err.localizedMessage ?: "Couldn't save preferences")
+                    _events.tryEmit(err.localizedMessage ?: currentStrings().saveErrorMsg)
                 },
             )
         }
@@ -317,7 +320,7 @@ class StudentReminderViewModel(
                     onSuccess()
                 },
                 onFailure = { err ->
-                    _events.tryEmit(err.localizedMessage ?: "Couldn't save class")
+                    _events.tryEmit(err.localizedMessage ?: currentStrings().saveErrorMsg)
                 },
             )
         }
@@ -337,7 +340,7 @@ class StudentReminderViewModel(
                 onSuccess = {
                     _events.tryEmit(if (next) currentStrings().reminderEnabledMsg else currentStrings().reminderMutedMsg)
                 },
-                onFailure = { err -> _events.tryEmit(err.localizedMessage ?: "Couldn't update reminder") },
+                onFailure = { err -> _events.tryEmit(err.localizedMessage ?: currentStrings().updateErrorMsg) },
             )
         }
     }
@@ -346,14 +349,14 @@ class StudentReminderViewModel(
         val user = _currentUser.value
         if (user == null) {
             localStore.deleteClass(session.id)
-            _events.tryEmit("${session.courseCode} ${currentStrings().delete.lowercase()}")
+            _events.tryEmit(currentStrings().removedItemMsg(session.courseCode))
             return
         }
         viewModelScope.launch {
             val result = repository.deleteClassSession(user.uid, session.id)
             result.fold(
-                onSuccess = { _events.tryEmit("Removed ${session.courseCode}") },
-                onFailure = { err -> _events.tryEmit(err.localizedMessage ?: "Couldn't delete class") },
+                onSuccess = { _events.tryEmit(currentStrings().removedItemMsg(session.courseCode)) },
+                onFailure = { err -> _events.tryEmit(err.localizedMessage ?: currentStrings().deleteErrorMsg) },
             )
         }
     }
@@ -375,7 +378,7 @@ class StudentReminderViewModel(
                     _events.tryEmit("${assignment.title.trim()} ✓")
                     onSuccess()
                 },
-                onFailure = { err -> _events.tryEmit(err.localizedMessage ?: "Couldn't save assignment") },
+                onFailure = { err -> _events.tryEmit(err.localizedMessage ?: currentStrings().saveErrorMsg) },
             )
         }
     }
@@ -400,7 +403,7 @@ class StudentReminderViewModel(
                         else assignment.title
                     )
                 },
-                onFailure = { err -> _events.tryEmit(err.localizedMessage ?: "Couldn't update status") },
+                onFailure = { err -> _events.tryEmit(err.localizedMessage ?: currentStrings().updateErrorMsg) },
             )
         }
     }
@@ -420,7 +423,7 @@ class StudentReminderViewModel(
         viewModelScope.launch {
             repository.updateAssignmentStatus(user.uid, assignment.id, nextStatus).fold(
                 onSuccess = { _events.tryEmit(currentStrings().statusLabelOf(nextStatus)) },
-                onFailure = { err -> _events.tryEmit(err.localizedMessage ?: "Couldn't update status") },
+                onFailure = { err -> _events.tryEmit(err.localizedMessage ?: currentStrings().updateErrorMsg) },
             )
         }
     }
@@ -438,7 +441,7 @@ class StudentReminderViewModel(
                 onSuccess = {
                     _events.tryEmit(if (next) currentStrings().reminderEnabledMsg else currentStrings().reminderMutedMsg)
                 },
-                onFailure = { err -> _events.tryEmit(err.localizedMessage ?: "Couldn't update reminder") },
+                onFailure = { err -> _events.tryEmit(err.localizedMessage ?: currentStrings().updateErrorMsg) },
             )
         }
     }
@@ -447,13 +450,13 @@ class StudentReminderViewModel(
         val user = _currentUser.value
         if (user == null) {
             localStore.deleteAssignment(assignment.id)
-            _events.tryEmit("Removed ${assignment.title}")
+            _events.tryEmit(currentStrings().removedItemMsg(assignment.title))
             return
         }
         viewModelScope.launch {
             repository.deleteAssignment(user.uid, assignment.id).fold(
-                onSuccess = { _events.tryEmit("Removed ${assignment.title}") },
-                onFailure = { err -> _events.tryEmit(err.localizedMessage ?: "Couldn't delete assignment") },
+                onSuccess = { _events.tryEmit(currentStrings().removedItemMsg(assignment.title)) },
+                onFailure = { err -> _events.tryEmit(err.localizedMessage ?: currentStrings().deleteErrorMsg) },
             )
         }
     }
@@ -493,7 +496,7 @@ class StudentReminderViewModel(
                     _events.tryEmit("${exam.subject.trim()} ✓")
                     onSuccess()
                 },
-                onFailure = { err -> _events.tryEmit(err.localizedMessage ?: "Couldn't save exam") },
+                onFailure = { err -> _events.tryEmit(err.localizedMessage ?: currentStrings().saveErrorMsg) },
             )
         }
     }
@@ -511,7 +514,7 @@ class StudentReminderViewModel(
                 onSuccess = {
                     _events.tryEmit(if (next) currentStrings().reminderEnabledMsg else currentStrings().reminderMutedMsg)
                 },
-                onFailure = { err -> _events.tryEmit(err.localizedMessage ?: "Couldn't update reminder") },
+                onFailure = { err -> _events.tryEmit(err.localizedMessage ?: currentStrings().updateErrorMsg) },
             )
         }
     }
@@ -520,13 +523,13 @@ class StudentReminderViewModel(
         val user = _currentUser.value
         if (user == null) {
             localStore.deleteExam(exam.id)
-            _events.tryEmit("Removed ${exam.subject}")
+            _events.tryEmit(currentStrings().removedItemMsg(exam.subject))
             return
         }
         viewModelScope.launch {
             repository.deleteExam(user.uid, exam.id).fold(
-                onSuccess = { _events.tryEmit("Removed ${exam.subject}") },
-                onFailure = { err -> _events.tryEmit(err.localizedMessage ?: "Couldn't delete exam") },
+                onSuccess = { _events.tryEmit(currentStrings().removedItemMsg(exam.subject)) },
+                onFailure = { err -> _events.tryEmit(err.localizedMessage ?: currentStrings().deleteErrorMsg) },
             )
         }
     }
@@ -684,9 +687,10 @@ class StudentReminderViewModel(
     }
 
     fun sendTestNotification() {
-        val sent = reminderScheduler.sendTestNotification()
+        val strings = currentStrings()
+        val sent = reminderScheduler.sendTestNotification(strings)
         _events.tryEmit(
-            if (sent) currentStrings().testSentMsg else currentStrings().grantNotifErr
+            if (sent) strings.testSentMsg else strings.grantNotifErr
         )
     }
 
@@ -695,6 +699,7 @@ class StudentReminderViewModel(
         val assignments: List<Assignment>,
         val exams: List<Exam>,
         val globalEnabled: Boolean,
+        val strings: AppStrings,
     )
 
     private companion object {
