@@ -3,9 +3,13 @@ name: Build Android APK
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-apk:
@@ -111,3 +115,43 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish APK to GitHub Releases
+        if: github.event_name != 'pull_request'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK_SRC="$(find app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' | head -n 1)"
+          if [ -z "$APK_SRC" ]; then
+            echo "::error::No debug APK found to publish."
+            exit 1
+          fi
+
+          VERSION_NAME="$(grep -oE 'versionName[[:space:]]*=[[:space:]]*"[^"]+"' app/build.gradle.kts | head -n 1 | cut -d'"' -f2 || true)"
+          VERSION_NAME="${VERSION_NAME:-1.0}"
+
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"
+            APK_NAME="StudentReminder-${TAG}.apk"
+            TITLE="Student Reminder ${TAG}"
+          else
+            TAG="latest"
+            APK_NAME="StudentReminder-v${VERSION_NAME}.apk"
+            TITLE="Student Reminder v${VERSION_NAME} (Build #${GITHUB_RUN_NUMBER})"
+          fi
+
+          mkdir -p release-assets
+          APK_OUT="release-assets/${APK_NAME}"
+          cp "$APK_SRC" "$APK_OUT"
+
+          NOTES="Automated Android build from commit ${GITHUB_SHA::7} (run #${GITHUB_RUN_NUMBER}). Download ${APK_NAME} below to install on your Android phone."
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_OUT" --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES" --latest
+          else
+            gh release create "$TAG" "$APK_OUT" --title "$TITLE" --notes "$NOTES" --target "$GITHUB_SHA" --latest
+          fi
+
+          echo "Published ${APK_NAME} to GitHub Release tag '${TAG}'."
