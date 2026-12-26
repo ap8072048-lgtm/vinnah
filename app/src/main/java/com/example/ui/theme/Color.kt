@@ -2,7 +2,6 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Light palette — Crisp Modern Academic Planner ("Studio Scholar")
 val ScholarTeal = Color(0xFF0F5C5C)
 val ScholarTealOnPrimary = Color(0xFFFFFFFF)
 val ScholarTealContainer = Color(0xFFD5EFEA)
@@ -38,7 +37,6 @@ val InkSecondary = Color(0xFF536471)
 val HairlineOutline = Color(0xFFD6DBD2)
 val HairlineOutlineVariant = Color(0xFFE6EAE3)
 
-// Dark palette — Deep Midnight Slate
 val DarkTeal = Color(0xFF7ED4CD)
 val DarkTealOnPrimary = Color(0xFF033737)
 val DarkTealContainer = Color(0xFF0D4E4E)
@@ -74,7 +72,6 @@ val NightInkSecondary = Color(0xFF9AB0BD)
 val NightOutline = Color(0xFF344653)
 val NightOutlineVariant = Color(0xFF24333E)
 
-// Gradients and subtle highlight stops for hero headers
 val HeroTealTop = Color(0xFF157575)
 val HeroTealBottom = Color(0xFF0A4346)
 val DarkHeroTealTop = Color(0xFF124F52)

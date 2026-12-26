@@ -154,8 +154,6 @@ class StudentReminderViewModel(
         auth.addAuthStateListener(authStateListener)
         auth.currentUser?.let { existing -> onUserSignedIn(existing) }
 
-        // Keep device AlarmManager reminders synced in both Local and Cloud modes
-        // and immediately re-label scheduled notifications when language switches
         viewModelScope.launch {
             combine(
                 profileState,
@@ -200,7 +198,6 @@ class StudentReminderViewModel(
                 displayName = fallbackName,
                 email = user.email,
             )
-            // Automatically migrate any items entered before signing in so zero effort is lost
             val pendingCount = localStore.localClasses.value.size +
                 localStore.localAssignments.value.size +
                 localStore.localExams.value.size

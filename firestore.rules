@@ -1,7 +1,6 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Global default-deny safety net
     match /{document=**} {
       allow read, write: if false;
     }
@@ -85,7 +84,6 @@ service cloud.firestore {
              data.updatedAt is timestamp && data.updatedAt <= request.time;
     }
 
-    // Student profile (owner-only isolation protects email PII)
     match /users/{userId} {
       allow get: if isOwner(userId) && isValidId(userId);
       allow list: if false;
@@ -117,7 +115,6 @@ service cloud.firestore {
 
       allow delete: if isOwner(userId) && isValidId(userId);
 
-      // Daily/Weekly class timetable entries
       match /classes/{classId} {
         allow get: if isOwner(userId) && isValidId(classId);
         allow list: if isOwner(userId);
@@ -153,7 +150,6 @@ service cloud.firestore {
         allow delete: if isOwner(userId) && isValidId(classId);
       }
 
-      // Assignment deadlines
       match /assignments/{assignmentId} {
         allow get: if isOwner(userId) && isValidId(assignmentId);
         allow list: if isOwner(userId);
@@ -196,7 +192,6 @@ service cloud.firestore {
         allow delete: if isOwner(userId) && isValidId(assignmentId);
       }
 
-      // Examination schedules
       match /exams/{examId} {
         allow get: if isOwner(userId) && isValidId(examId);
         allow list: if isOwner(userId);

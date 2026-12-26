@@ -203,7 +203,6 @@ fun FocusTimerSheet(
                 }
             }
 
-            // Circular countdown dial
             Box(
                 modifier = Modifier.size(196.dp),
                 contentAlignment = Alignment.Center,

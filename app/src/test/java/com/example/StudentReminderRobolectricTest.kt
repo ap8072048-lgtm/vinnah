@@ -151,7 +151,6 @@ class StudentReminderRobolectricTest {
         val rescheduled = scheduler.rescheduleSavedAlarms()
         assertEquals(3, rescheduled)
 
-        // Verify BootReceiver handles BOOT_COMPLETED safely without crashing
         BootReceiver().onReceive(context, Intent(Intent.ACTION_BOOT_COMPLETED))
         assertEquals(3, scheduler.rescheduleSavedAlarms())
     }

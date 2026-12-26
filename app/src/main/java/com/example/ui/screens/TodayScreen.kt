@@ -125,7 +125,6 @@ fun TodayScreen(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        // Greeting + date header
         item {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
@@ -151,7 +150,6 @@ fun TodayScreen(
             }
         }
 
-        // Error banners if any stream failed
         if (classesState is UiState.Error) {
             item { ErrorStateCard(classesState.message) }
         }
@@ -165,7 +163,6 @@ fun TodayScreen(
         if (isLoading) {
             item { LoadingStateView(strings.loadingSchedule) }
         } else {
-            // Compact summary KPI strip
             item {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -212,7 +209,6 @@ fun TodayScreen(
                 }
             }
 
-            // Up Next Hero Spotlight Card
             item {
                 UpNextSpotlightCard(
                     nextClass = nextClassToday,
@@ -227,7 +223,6 @@ fun TodayScreen(
                 )
             }
 
-            // Today's Class Schedule section
             item {
                 SectionHeaderRow(
                     title = strings.todaysTimetable,
@@ -270,7 +265,6 @@ fun TodayScreen(
                 }
             }
 
-            // Upcoming Assignments section
             item {
                 Spacer(Modifier.height(4.dp))
                 SectionHeaderRow(
@@ -305,7 +299,6 @@ fun TodayScreen(
                 }
             }
 
-            // Upcoming Exams carousel
             item {
                 Spacer(Modifier.height(4.dp))
                 SectionHeaderRow(

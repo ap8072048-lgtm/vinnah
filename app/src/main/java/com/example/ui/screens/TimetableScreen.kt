@@ -87,7 +87,6 @@ fun TimetableScreen(
     Column(
         modifier = modifier.fillMaxSize(),
     ) {
-        // Header row with Day / Week toggle
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -160,7 +159,6 @@ fun TimetableScreen(
                 }
 
                 if (!weekOverview) {
-                    // Horizontal Mon–Sun selector strip
                     LazyRow(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -229,7 +227,6 @@ fun TimetableScreen(
                         item { Spacer(Modifier.height(84.dp)) }
                     }
                 } else {
-                    // Week Overview grouping all 7 days cleanly
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
                         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),

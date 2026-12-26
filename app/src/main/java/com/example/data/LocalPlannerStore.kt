@@ -10,11 +10,6 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.util.UUID
 
-/**
- * Device-local JSON store backing Student Reminder when signed out, plus app-wide
- * language and theme preferences. Allows immediate offline use before optional
- * Google Sign-In in Settings.
- */
 class LocalPlannerStore(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 

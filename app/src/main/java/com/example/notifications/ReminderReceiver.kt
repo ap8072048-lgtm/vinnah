@@ -45,10 +45,8 @@ class ReminderReceiver : BroadcastReceiver() {
         try {
             NotificationManagerCompat.from(context).notify(notificationId, notification)
         } catch (_: SecurityException) {
-            // POST_NOTIFICATIONS permission not granted on Android 13+
         }
 
-        // Automatically queue next week's alarm for recurring class sessions
         val recurringDay = intent.getIntExtra(EXTRA_RECURRING_DAY, 0)
         val recurringStartMin = intent.getIntExtra(EXTRA_RECURRING_START_MIN, -1)
         val recurringLeadMin = intent.getLongExtra(EXTRA_RECURRING_LEAD_MIN, 0L)

@@ -117,7 +117,6 @@ class ReminderScheduler(context: Context) {
             }
         }
 
-        // Cancel alarms that are no longer active
         (previousIds - nextIds).forEach { staleKey ->
             cancelAlarm(staleKey)
         }
@@ -127,11 +126,6 @@ class ReminderScheduler(context: Context) {
             .apply()
     }
 
-    /**
-     * Re-registers all persisted alarms after device reboot or app update without
-     * requiring a network call. Weekly class alarms automatically advance to their
-     * next future occurrence.
-     */
     fun rescheduleSavedAlarms(): Int {
         val raw = prefs.getString(KEY_ALARM_SPECS, null) ?: return 0
         val now = System.currentTimeMillis()
@@ -254,7 +248,6 @@ class ReminderScheduler(context: Context) {
                     }
                 }
             } catch (_: Exception) {
-                // ignore malformed cache
             }
         }
         nextArr.put(spec.toJson())

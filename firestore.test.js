@@ -161,7 +161,6 @@ test("Class sessions support Kotlin create, list, partial update, toggle reminde
     })
   );
 
-  // Reject invalid time range (endMinutes <= startMinutes)
   await assertFails(
     ref.update({
       startMinutes: 700,
@@ -170,18 +169,14 @@ test("Class sessions support Kotlin create, list, partial update, toggle reminde
     })
   );
 
-  // Reject ghost field / @DocumentId id key
   const badRef = aliceDb.collection("users").doc(ALICE_UID).collection("classes").doc("cls_2");
   await assertFails(badRef.set({ ...validClass(ALICE_UID), id: "cls_2" }));
   await assertFails(badRef.set({ ...validClass(ALICE_UID), isAdmin: true }));
 
-  // Reject future timestamp
   await assertFails(badRef.set({ ...validClass(ALICE_UID), updatedAt: new Date(Date.now() + 60000) }));
 
-  // Reject invalid colorKey
   await assertFails(badRef.set({ ...validClass(ALICE_UID), colorKey: "NEON_PINK" }));
 
-  // Cross-user denial
   const bobDb = testEnv.authenticatedContext(BOB_UID).firestore();
   await assertFails(bobDb.collection("users").doc(ALICE_UID).collection("classes").doc("cls_1").get());
   await assertFails(bobDb.collection("users").doc(ALICE_UID).collection("classes").get());
@@ -209,11 +204,9 @@ test("Assignments enforce schema bounds, status toggles, and user isolation", as
     })
   );
 
-  // Reject invalid priority/status
   await assertFails(ref.update({ priority: "URGENT", updatedAt: pastTime(300) }));
   await assertFails(ref.update({ status: "ARCHIVED", updatedAt: pastTime(300) }));
 
-  // Reject cross-user ownership spoofing
   const bobDb = testEnv.authenticatedContext(BOB_UID).firestore();
   await assertFails(
     bobDb.collection("users").doc(ALICE_UID).collection("assignments").doc("asg_2").set(validAssignment(BOB_UID))
@@ -243,12 +236,10 @@ test("Exams enforce schema bounds, immutable createdAt, and user isolation", asy
     })
   );
 
-  // Reject invalid duration and examType
   await assertFails(ref.update({ durationMinutes: 5, updatedAt: pastTime(300) }));
   await assertFails(ref.update({ examType: "POP_TEST", updatedAt: pastTime(300) }));
   await assertFails(ref.update({ createdAt: pastTime(100), updatedAt: pastTime(100) }));
 
-  // Cross-user isolation
   const bobDb = testEnv.authenticatedContext(BOB_UID).firestore();
   await assertFails(bobDb.collection("users").doc(ALICE_UID).collection("exams").doc("exm_1").get());
   await assertFails(bobDb.collection("users").doc(ALICE_UID).collection("exams").get());

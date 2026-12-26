@@ -149,7 +149,6 @@ fun SettingsScreen(
             }
         }
 
-        // 1. GOOGLE ACCOUNT & CLOUD SYNC
         item {
             if (currentUser == null) {
                 Box(
@@ -347,7 +346,6 @@ fun SettingsScreen(
             }
         }
 
-        // 2. LANGUAGE SWITCHER (ENGLISH ↔ KISWAHILI)
         item {
             SettingsCard(title = strings.languageSection, icon = Icons.Filled.Language) {
                 Text(
@@ -385,7 +383,6 @@ fun SettingsScreen(
             }
         }
 
-        // 3. APPEARANCE (SYSTEM / LIGHT / DARK)
         item {
             SettingsCard(title = strings.appearanceSection, icon = Icons.Filled.Palette) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -406,7 +403,6 @@ fun SettingsScreen(
             }
         }
 
-        // 4. STUDENT PROFILE
         item {
             SettingsCard(title = strings.profileSection, icon = Icons.Filled.PersonOutline) {
                 OutlinedTextField(
@@ -437,7 +433,6 @@ fun SettingsScreen(
             }
         }
 
-        // 5. REMINDERS & NOTIFICATIONS
         item {
             SettingsCard(title = strings.remindersSection, icon = Icons.Filled.NotificationsActive) {
                 Row(
@@ -524,7 +519,6 @@ fun SettingsScreen(
             }
         }
 
-        // 6. STUDY TOOLS & SCHEDULE DATA
         item {
             SettingsCard(title = strings.toolsDataSection, icon = Icons.Filled.AutoAwesome) {
                 ToolActionRow(

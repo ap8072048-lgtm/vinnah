@@ -53,7 +53,6 @@ fun attemptAutoSignIn(
         onUnauthenticated()
         return
     }
-    // Single credential option per GetCredentialRequest keeps Android API 36 bottom sheet responsive.
     val googleIdOption = GetGoogleIdOption.Builder()
         .setFilterByAuthorizedAccounts(true)
         .setServerClientId(clientId)
@@ -99,7 +98,6 @@ fun onGoogleSignInClicked(
         onAuthError("Google Sign-In configuration missing.")
         return
     }
-    // Single credential option per GetCredentialRequest keeps Android API 36 bottom sheet responsive.
     val signInOption = GetSignInWithGoogleOption.Builder(serverClientId = clientId).build()
     val request = GetCredentialRequest.Builder()
         .addCredentialOption(signInOption)

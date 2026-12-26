@@ -30,7 +30,6 @@ enum class ThemeMode(val labelKey: String) {
 @Immutable
 interface AppStrings {
     val language: AppLanguage
-    // App & Nav
     val appName: String
     val tabToday: String
     val tabTimetable: String
@@ -56,15 +55,12 @@ interface AppStrings {
     val loadingTimetable: String
     val loadingAssignments: String
     val loadingExams: String
-    // Greetings
     val goodMorning: String
     val goodAfternoon: String
     val goodEvening: String
     val defaultStudentName: String
-    // Days
     val dayShortLabels: List<Pair<Int, String>>
     val dayFullNames: Map<Int, String>
-    // Dashboard / Today
     val classesToday: String
     val pendingTasks: String
     val overdueWord: String
@@ -92,7 +88,6 @@ interface AppStrings {
     val statusUpNext: String
     val addToCalendar: String
     val shareSchedule: String
-    // Timetable
     val timetableTitle: String
     val dayView: String
     val weekView: String
@@ -103,7 +98,6 @@ interface AppStrings {
     val recurringCount: (Int) -> String
     val classesCount: (Int) -> String
     val overlapWarning: String
-    // Assignments
     val assignmentsTitle: String
     val filterAll: String
     val filterPending: String
@@ -122,7 +116,6 @@ interface AppStrings {
     val dueWord: String
     val markComplete: String
     val markIncomplete: String
-    // Exams
     val examScheduleTitle: String
     val examSubtitle: String
     val upcoming: String
@@ -133,7 +126,6 @@ interface AppStrings {
     val noUpcomingExamsDesc: String
     val scheduleExam: String
     val nextBadgePrefix: String
-    // Quick Add
     val quickAddTitle: String
     val quickAddSubtitle: String
     val quickAddClassTitle: String
@@ -142,7 +134,6 @@ interface AppStrings {
     val quickAddTaskDesc: String
     val quickAddExamTitle: String
     val quickAddExamDesc: String
-    // Forms
     val addClassTitle: String
     val editClassTitle: String
     val courseCodeLabel: String
@@ -178,7 +169,6 @@ interface AppStrings {
     val examReminderLabel: String
     val saveExamBtn: String
     val updateExamBtn: String
-    // Settings
     val settingsTitle: String
     val accountSyncSection: String
     val signedOutBannerTitle: String
@@ -214,14 +204,12 @@ interface AppStrings {
     val openFocusTimerDesc: String
     val modeLocalBadge: String
     val modeCloudBadge: String
-    // Alerts sheet
     val alertsSubtitle: String
     val noAlertsTitle: String
     val noAlertsDesc: String
     val overdueAssignmentsHeader: String
     val upcomingClassesHeader: String
     val approachingExamsHeader: String
-    // Focus timer
     val focusSubtitle: String
     val focusPresetQuick: String
     val focusPresetPomodoro: String
@@ -237,14 +225,12 @@ interface AppStrings {
     val focusReset: String
     val focusLabelPlaceholder: String
     val focusCompleteMsg: String
-    // Confirm dialogs
     val deleteClassTitle: String
     val deleteTaskTitle: String
     val deleteExamTitle: String
     val clearCompletedDialogTitle: String
     val clearCompletedDialogMsg: (Int) -> String
     val confirmDeleteMsg: (String) -> String
-    // Feedback / validation
     val enterCourseCodeErr: String
     val enterCourseTitleErr: String
     val endAfterStartErr: String
@@ -261,11 +247,9 @@ interface AppStrings {
     val noCalendarAppMsg: String
     val localModeShort: String
     val cloudModeShort: String
-    // Enums
     val priorityLabelOf: (AssignmentPriority) -> String
     val statusLabelOf: (AssignmentStatus) -> String
     val examTypeLabelOf: (ExamType) -> String
-    // Relative / time helpers
     val atTime: String
     val minBefore: (Long) -> String
     val oneHrBefore: String
@@ -288,7 +272,6 @@ interface AppStrings {
     val tomorrowAt: (String) -> String
     val todayAt: (String) -> String
     val inDays: (Long) -> String
-    // Notifications & Calendar export
     val notifChannelName: String
     val notifChannelDesc: String
     val notifDefaultTitle: String

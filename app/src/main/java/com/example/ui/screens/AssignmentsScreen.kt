@@ -129,7 +129,6 @@ fun AssignmentsScreen(
             )
         }
 
-        // Filter chips
         LazyRow(
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 2.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -151,7 +150,6 @@ fun AssignmentsScreen(
             }
         }
 
-        // Sort chips
         LazyRow(
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 2.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),

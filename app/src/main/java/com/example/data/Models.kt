@@ -85,9 +85,9 @@ data class ClassSession(
     val courseTitle: String = "",
     val instructor: String = "",
     val location: String = "",
-    val dayOfWeek: Long = 1L, // ISO 1=Mon .. 7=Sun
-    val startMinutes: Long = 540L, // 09:00
-    val endMinutes: Long = 600L, // 10:00
+    val dayOfWeek: Long = 1L,
+    val startMinutes: Long = 540L,
+    val endMinutes: Long = 600L,
     val reminderMinutesBefore: Long = 15L,
     val reminderEnabled: Boolean = true,
     val colorKey: String = ClassColor.TEAL.name,

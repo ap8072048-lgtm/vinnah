@@ -160,7 +160,6 @@ fun AppShell(
         hasNotificationPermission = granted
     }
 
-    // Ask once gently for notification permission on Android 13+ when entering the planner
     var requestedPermOnce by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         if (!requestedPermOnce && !hasNotificationPermission && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -181,7 +180,6 @@ fun AppShell(
         }
     }
 
-    // Back button on secondary tabs returns cleanly to Today
     BackHandler(enabled = currentTab != AppTab.TODAY) {
         currentTab = AppTab.TODAY
     }
@@ -522,7 +520,6 @@ fun AppShell(
         }
     }
 
-    // Active modal bottom sheet orchestration
     when (val sheet = activeSheet) {
         is ActiveSheet.QuickAdd -> QuickAddSheet(
             onAddClass = {
@@ -578,7 +575,6 @@ fun AppShell(
         null -> Unit
     }
 
-    // Delete & clear confirmation dialogs
     when (val target = pendingDelete) {
         is PendingDelete.ClassItem -> ConfirmDeleteDialog(
             title = strings.deleteClassTitle,
